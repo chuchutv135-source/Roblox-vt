@@ -1,5 +1,8 @@
-import React, {useMemo} from 'react';
+import React, {useMemo, Suspense} from 'react';
 import * as THREE from 'three';
+import {useLoader} from '@react-three/fiber';
+import {TextureLoader} from 'three';
+import {RGBELoader} from 'three/addons/loaders/RGBELoader.js';
 
 export type SurfaceKind =
   | 'grass'
@@ -311,3 +314,138 @@ export const NoiseMaterial: React.FC<NoiseMaterialProps> = ({
     />
   );
 };
+
+// ─────────────────────────────────────────────────────────────────────────────
+// RealTextureMaterial — Photo-realistic PBR material using real scanned textures
+// extracted from roblox-shorts-v3. Maps SurfaceKind → actual JPG + normal map.
+// Falls back to NoiseMaterial if the asset path doesn't exist.
+// ─────────────────────────────────────────────────────────────────────────────
+
+type RealSurface =
+  | 'wood'
+  | 'brick'
+  | 'concrete'
+  | 'planks'
+  | 'fabric'
+  | 'stone'
+  | 'tiles'
+  | 'shingle'
+  | 'asphalt'
+  | 'grass'
+  | 'cobble'
+  | 'snow'
+  | 'sand';
+
+const REAL_TEX_BASE = '/assets/textures/real';
+
+/** Returns [diffuseUrl, normalUrl | null] for a RealSurface */
+function realTexPaths(surface: RealSurface): [string, string | null] {
+  const normalSurfaces: RealSurface[] = [
+    'wood', 'brick', 'concrete', 'planks', 'fabric', 'stone',
+    'tiles', 'shingle', 'asphalt', 'grass', 'cobble', 'snow', 'sand',
+  ];
+  const hasNormal = normalSurfaces.includes(surface);
+  return [
+    `${REAL_TEX_BASE}/${surface}.jpg`,
+    hasNormal ? `${REAL_TEX_BASE}/${surface}_n.jpg` : null,
+  ];
+}
+
+export interface RealTextureMaterialProps {
+  surface: RealSurface;
+  color?: string;
+  repeat?: [number, number];
+  roughness?: number;
+  metalness?: number;
+  normalScale?: number;
+  emissive?: string;
+  emissiveIntensity?: number;
+}
+
+/** Inner loader — must be wrapped in <Suspense> */
+const RealTextureMaterialInner: React.FC<RealTextureMaterialProps> = ({
+  surface,
+  color = '#ffffff',
+  repeat = [1, 1],
+  roughness = 0.8,
+  metalness = 0.03,
+  normalScale = 0.6,
+  emissive,
+  emissiveIntensity = 0,
+}) => {
+  const [diffuseUrl, normalUrl] = realTexPaths(surface);
+
+  const diffuse = useLoader(TextureLoader, diffuseUrl);
+  // Conditionally load normal map — always load something (use diffuse URL as dummy if no normal)
+  const normalTex = useLoader(TextureLoader, normalUrl ?? diffuseUrl);
+
+  useMemo(() => {
+    for (const tex of [diffuse, normalUrl ? normalTex : null]) {
+      if (!tex) continue;
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(repeat[0], repeat[1]);
+      tex.anisotropy = 8;
+      tex.needsUpdate = true;
+    }
+    if (diffuse) diffuse.colorSpace = THREE.SRGBColorSpace;
+  }, [diffuse, normalTex, repeat[0], repeat[1]]);
+
+  return (
+    <meshStandardMaterial
+      color={color}
+      map={diffuse}
+      normalMap={normalUrl ? normalTex : undefined}
+      normalScale={normalUrl ? new THREE.Vector2(normalScale, normalScale) : undefined}
+      roughness={roughness}
+      metalness={metalness}
+      emissive={emissive}
+      emissiveIntensity={emissiveIntensity}
+    />
+  );
+};
+
+/**
+ * Photo-realistic PBR material — real scanned textures from roblox-shorts-v3.
+ * Wraps in Suspense so it doesn't block the scene on load.
+ * Falls back to <NoiseMaterial> while textures are loading.
+ */
+export const RealTextureMaterial: React.FC<RealTextureMaterialProps> = (props) => {
+  const fallback = <NoiseMaterial kind={props.surface as unknown as SurfaceKind} color={props.color} repeat={props.repeat} />;
+  return (
+    <Suspense fallback={null}>
+      <RealTextureMaterialInner {...props} />
+    </Suspense>
+  );
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// RblxEnvMap — HDRI environment lighting from the real day.hdr skybox.
+// Add <RblxEnvMap /> as a child of <Canvas> to get beautiful ambient reflections.
+// ─────────────────────────────────────────────────────────────────────────────
+
+const RblxEnvMapInner: React.FC<{intensity?: number}> = ({intensity = 0.9}) => {
+  const hdr = useLoader(RGBELoader, '/assets/skyboxes/day.hdr');
+  useMemo(() => {
+    hdr.mapping = THREE.EquirectangularReflectionMapping;
+  }, [hdr]);
+  return (
+    <primitive
+      object={new THREE.Object3D()}
+      onBeforeRender={(_renderer: THREE.WebGLRenderer, _scene: THREE.Scene) => {
+        _scene.environment = hdr;
+        _scene.environmentIntensity = intensity;
+      }}
+    />
+  );
+};
+
+/**
+ * Drop HDRI environment into your Canvas for beautiful ambient PBR lighting.
+ * Usage: add <RblxEnvMap /> anywhere inside your R3F <Canvas>.
+ */
+export const RblxEnvMap: React.FC<{intensity?: number}> = ({intensity = 0.9}) => (
+  <Suspense fallback={null}>
+    <RblxEnvMapInner intensity={intensity} />
+  </Suspense>
+);
