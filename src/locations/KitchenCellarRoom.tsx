@@ -10,13 +10,16 @@ export const KitchenCellarRoom: React.FC<{
   if (mode === 'cellar') {
     return (
       <group>
-        <ambientLight intensity={sunrise ? 0.95 : 0.35} color={sunrise ? '#fde68a' : '#94a3b8'} />
+        <ambientLight intensity={sunrise ? 1.1 : 0.85} color={sunrise ? '#fde68a' : '#94a3b8'} />
         <directionalLight
           position={[4, 9, 6]}
-          intensity={sunrise ? 2.4 : 0.7}
-          color={sunrise ? '#fcd34d' : '#64748b'}
+          intensity={sunrise ? 2.4 : 1.15}
+          color={sunrise ? '#fcd34d' : '#cbd5e1'}
           castShadow
         />
+        {!sunrise && (
+          <pointLight position={[0, 4.8, -3.5]} color="#e2e8f0" intensity={28} distance={22} />
+        )}
         {sunrise && (
           <pointLight position={[0, 7, -3]} color="#fef08a" intensity={45} distance={24} />
         )}
@@ -66,8 +69,9 @@ export const KitchenCellarRoom: React.FC<{
 
   return (
     <group>
-      <ambientLight intensity={0.42} color="#93c5fd" />
-      <directionalLight position={[3, 8, 5]} intensity={0.85} color="#fde68a" castShadow />
+      <ambientLight intensity={0.75} color="#93c5fd" />
+      <directionalLight position={[3, 8, 5]} intensity={1.15} color="#fde68a" castShadow />
+      <pointLight position={[0, 4.5, -3.5]} color="#fed7aa" intensity={18} distance={18} />
 
       {/* Kitchen wood floor — real planks texture */}
       <mesh position={[0, 0, -5]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>

@@ -73,63 +73,63 @@ export const MidnightRadioShort: React.FC = () => {
   let cam: ShotCamera = {pos: [0, 4.2, 5.5], lookAt: [0, 2.8, -6.5], fov: 46};
 
   switch (shotIdx) {
-    case 0: // Town at midnight + glowing radio
-      cam = {pos: [lerp(-1.5, 1.2, t), 4.4, lerp(6.2, 4.2, t)], lookAt: [0, 2.8, -6.5], fov: 48};
+    case 0: // Town at midnight + glowing radio + Eli & Leo
+      cam = {pos: [lerp(-1.2, 1.0, t), 3.6, lerp(6.5, 4.8, t)], lookAt: [0, 2.2, -6.4], fov: 52};
       break;
-    case 1: // Kitchen table at 11:59
-      cam = {pos: [lerp(-1.2, 1.2, t), 3.8, lerp(-0.6, -1.6, t)], lookAt: [0, 2.4, -6.4], fov: 46};
+    case 1: // Kitchen table at 11:59 (wide enough for Eli, Leo, and radio)
+      cam = {pos: [lerp(-1.0, 1.0, t), 3.5, lerp(1.0, -0.2, t)], lookAt: [0, 2.1, -6.8], fov: 52};
       break;
-    case 2: // Close-up on Eli & Leo at kitchen table
-      cam = {pos: [lerp(0.5, -0.5, t), 3.5, lerp(-1.2, -2.0, t)], lookAt: [-1.4, 2.8, -6.4], fov: 44};
+    case 2: // Closer on Eli & Leo at kitchen table
+      cam = {pos: [lerp(0.6, -0.6, t), 3.2, lerp(0.2, -0.8, t)], lookAt: [0, 2.3, -7.1], fov: 48};
       break;
-    case 3: // Mr. Hale smashed radio
-      cam = {pos: [lerp(-1.0, 0.8, t), 3.6, lerp(1.2, 0.0, t)], lookAt: [0, 2.4, -6.2], fov: 46};
+    case 3: // Mr. Hale smashed radio (centered on Mr. Hale + smashed pieces)
+      cam = {pos: [lerp(-0.8, 0.6, t), 3.2, lerp(2.8, 1.4, t)], lookAt: [0, 2.1, -6.0], fov: 50};
       break;
     case 4: // Leo leaving porch light on for Mom
-      cam = {pos: [lerp(1.4, 0.2, t), 3.7, lerp(0.8, -0.4, t)], lookAt: [0, 3.0, -6.2], fov: 46};
+      cam = {pos: [lerp(1.0, -0.2, t), 3.4, lerp(2.6, 1.2, t)], lookAt: [0, 2.4, -6.2], fov: 52};
       break;
-    case 5: // Empty town night street (no hospital, no cemetery)
-      cam = {pos: [lerp(-2.5, 2.5, t), 5.2, lerp(7.2, 5.0, t)], lookAt: [0, 3.2, -8.0], fov: 50};
+    case 5: // Empty town night street (sweeping wide shot)
+      cam = {pos: [lerp(-3.5, 3.5, t), 6.2, lerp(8.5, 6.0, t)], lookAt: [0, 2.5, -10.0], fov: 56};
       break;
     case 6: // Eli & Leo close-up (soft beeping, forehead scars)
-      cam = {pos: [lerp(-0.4, 0.4, t), 3.7, lerp(-0.4, -1.2, t)], lookAt: [0, 3.3, -6.0], fov: 44};
+      cam = {pos: [lerp(-0.3, 0.3, t), 3.4, lerp(1.0, 0.0, t)], lookAt: [0, 2.9, -6.0], fov: 48};
       break;
     case 7: // Active speaker: Radio crackles names
-      cam = {pos: [lerp(0.4, -0.3, t), 2.8, lerp(-3.6, -4.4, t)], lookAt: [0, 2.1, -6.4], fov: 40};
+      cam = {pos: [lerp(0.4, -0.3, t), 2.6, lerp(-3.2, -4.0, t)], lookAt: [0, 2.0, -6.4], fov: 42};
       break;
-    case 8: // Tying rope from Leo's wrist to Eli's wrist
-      cam = {pos: [lerp(-1.0, 0.8, t), 3.6, lerp(0.5, -0.5, t)], lookAt: [0, 2.7, -6.0], fov: 46};
+    case 8: // Tying rope from Leo's wrist to Eli's wrist in cellar
+      cam = {pos: [lerp(-0.9, 0.9, t), 3.2, lerp(1.8, 0.6, t)], lookAt: [0, 2.2, -6.1], fov: 50};
       break;
     case 9: // Cellar door + heavy shelf barricading it
-      cam = {pos: [lerp(1.8, 3.2, t), 3.6, lerp(-2.2, -3.5, t)], lookAt: [4.0, 2.6, -9.8], fov: 48};
+      cam = {pos: [lerp(1.5, 2.8, t), 3.4, lerp(-1.5, -3.0, t)], lookAt: [4.2, 2.5, -9.8], fov: 50};
       break;
-    case 10: // 2am-3am: Leo fading in cellar
-      cam = {pos: [lerp(-0.6, 0.6, t), 3.4, lerp(-0.8, -1.8, t)], lookAt: [1.6, 2.6, -6.2], fov: 45};
+    case 10: // 2am-3am: Leo fading in cellar (centered on both brothers)
+      cam = {pos: [lerp(-0.4, 0.4, t), 3.1, lerp(1.2, 0.2, t)], lookAt: [0.3, 2.3, -6.2], fov: 50};
       break;
     case 11: // Active speaker: Leo smiling ("Eli, I can hear Mom")
-      cam = {pos: [lerp(1.3, 1.8, t), 3.1, lerp(-1.2, -1.9, t)], lookAt: [1.6, 2.7, -6.2], fov: 42};
+      cam = {pos: [lerp(1.0, 1.4, t), 3.0, lerp(0.0, -0.8, t)], lookAt: [1.4, 2.6, -6.2], fov: 44};
       break;
     case 12: // Active speaker: Eli begging ("Stay with me!")
-      cam = {pos: [lerp(-1.4, -1.9, t), 3.1, lerp(-1.2, -1.9, t)], lookAt: [-1.7, 2.7, -6.2], fov: 42};
+      cam = {pos: [lerp(-1.0, -1.4, t), 3.0, lerp(0.0, -0.8, t)], lookAt: [-1.4, 2.6, -6.2], fov: 44};
       break;
-    case 13: // Sunrise: Eli holding nothing, knotted rope on floor
-      cam = {pos: [lerp(0.4, -0.4, t), 3.2, lerp(-0.5, -1.5, t)], lookAt: [-0.8, 2.1, -6.2], fov: 45};
+    case 13: // Sunrise: Eli holding nothing, knotted rope on floor (full upper body + floor)
+      cam = {pos: [lerp(0.6, -0.6, t), 3.0, lerp(2.2, 1.0, t)], lookAt: [-0.5, 2.0, -6.1], fov: 52};
       break;
     case 14: // Above the sky: bright golden daylight, Leo calling Eli
-      cam = {pos: [lerp(-0.8, 0.8, t), 4.0, lerp(1.0, -0.4, t)], lookAt: [0, 3.3, -6.2], fov: 46};
+      cam = {pos: [lerp(-0.8, 0.8, t), 3.6, lerp(1.8, 0.4, t)], lookAt: [0, 2.8, -6.2], fov: 48};
       break;
-    case 15: // Realization: sunny town, hospital truth
-      cam = {pos: [lerp(2.0, -2.0, t), 5.0, lerp(6.8, 4.8, t)], lookAt: [0, 3.4, -8.5], fov: 48};
+    case 15: // Realization: sunny town, hospital truth (wide street + Eli)
+      cam = {pos: [lerp(3.0, -3.0, t), 5.6, lerp(8.0, 5.5, t)], lookAt: [0, 2.8, -8.5], fov: 54};
       break;
     case 16: // Next midnight: Eli alone at kitchen table
-      cam = {pos: [lerp(-1.0, 0.6, t), 3.7, lerp(-0.8, -1.8, t)], lookAt: [-1.4, 2.8, -6.4], fov: 45};
+      cam = {pos: [lerp(-0.8, 0.4, t), 3.3, lerp(0.8, -0.2, t)], lookAt: [-0.7, 2.2, -6.6], fov: 50};
       break;
     case 17: // Active speaker: Radio reads "Eli Carter."
-      cam = {pos: [lerp(0.2, -0.2, t), 2.7, lerp(-3.8, -4.5, t)], lookAt: [0, 2.1, -6.4], fov: 40};
+      cam = {pos: [lerp(0.2, -0.2, t), 2.5, lerp(-3.4, -4.2, t)], lookAt: [0, 2.0, -6.4], fov: 42};
       break;
     case 18: // Eli unties rope and lets go
     default:
-      cam = {pos: [lerp(-0.8, 0.4, t), 3.4, lerp(-1.2, -2.4, t)], lookAt: [-0.6, 2.4, -6.4], fov: 44};
+      cam = {pos: [lerp(-0.6, 0.4, t), 3.2, lerp(0.6, -0.4, t)], lookAt: [-0.7, 2.2, -6.6], fov: 50};
       break;
   }
 
@@ -153,8 +153,8 @@ export const MidnightRadioShort: React.FC = () => {
               face="scared"
               skinColor="#F2CCA8"
               pose="idle"
-              position={[-3.2, 0.2, -6.4]}
-              rotation={[0, 0.35, 0]}
+              position={[-1.7, 0.2, -6.4]}
+              rotation={[0, 0.3, 0]}
             />
             <RobloxSeedCharacter
               outfit="School_Cardigan"
@@ -162,8 +162,8 @@ export const MidnightRadioShort: React.FC = () => {
               face="tired"
               skinColor="#F2CCA8"
               pose="idle"
-              position={[3.2, 0.2, -6.4]}
-              rotation={[0, -0.35, 0]}
+              position={[1.7, 0.2, -6.4]}
+              rotation={[0, -0.3, 0]}
             />
           </>
         )}
@@ -177,8 +177,8 @@ export const MidnightRadioShort: React.FC = () => {
               face="tired"
               skinColor="#F2CCA8"
               pose="sit"
-              position={[-2.6, 0.0, -6.4]}
-              rotation={[0, 0.5, 0]}
+              position={[-1.5, 0.15, -7.7]}
+              rotation={[0, 0.25, 0]}
             />
             <RobloxSeedCharacter
               outfit="School_Cardigan"
@@ -186,8 +186,8 @@ export const MidnightRadioShort: React.FC = () => {
               face="calmSmile"
               skinColor="#F2CCA8"
               pose="sit"
-              position={[2.6, 0.0, -6.4]}
-              rotation={[0, -0.5, 0]}
+              position={[1.5, 0.15, -7.7]}
+              rotation={[0, -0.25, 0]}
             />
           </>
         )}
@@ -195,7 +195,7 @@ export const MidnightRadioShort: React.FC = () => {
         {/* SHOT 3: Mr. Hale smashed radio */}
         {shotIdx === 3 && (
           <>
-            <SmashedRadioProp position={[0.4, 0.2, -5.8]} />
+            <SmashedRadioProp position={[0.7, 0.2, -5.8]} />
             {t < 0.7 && (
               <RobloxSeedCharacter
                 outfit="Businessman_Suit"
@@ -203,7 +203,7 @@ export const MidnightRadioShort: React.FC = () => {
                 face="angry"
                 skinColor="#E6B891"
                 pose="shocked"
-                position={[-2.2, 0.2, -6.2]}
+                position={[-0.9, 0.2, -6.2]}
                 rotation={[0, 0.25, 0]}
               />
             )}
@@ -213,14 +213,14 @@ export const MidnightRadioShort: React.FC = () => {
         {/* SHOT 4: Porch light on for Mom */}
         {shotIdx === 4 && (
           <>
-            <PorchLightProp position={[2.2, 3.6, -6.8]} />
+            <PorchLightProp position={[1.8, 3.6, -6.8]} />
             <RobloxSeedCharacter
               outfit="School_Cardigan"
               hair="Brown_Floof"
               face="calmSmile"
               skinColor="#F2CCA8"
               pose="wave"
-              position={[-1.4, 0.2, -6.0]}
+              position={[-1.1, 0.2, -6.0]}
               rotation={[0, 0.2, 0]}
             />
             <RobloxSeedCharacter
@@ -229,8 +229,8 @@ export const MidnightRadioShort: React.FC = () => {
               face="tired"
               skinColor="#F2CCA8"
               pose="idle"
-              position={[2.2, 0.2, -6.4]}
-              rotation={[0, -0.3, 0]}
+              position={[1.2, 0.2, -6.4]}
+              rotation={[0, -0.25, 0]}
             />
           </>
         )}
@@ -244,8 +244,8 @@ export const MidnightRadioShort: React.FC = () => {
               face="confused"
               skinColor="#F2CCA8"
               pose="idle"
-              position={[-1.8, 0.2, -6.0]}
-              rotation={[0, 0.2, 0]}
+              position={[-1.2, 0.2, -6.0]}
+              rotation={[0, 0.18, 0]}
             />
             <RobloxSeedCharacter
               outfit="School_Cardigan"
@@ -253,8 +253,8 @@ export const MidnightRadioShort: React.FC = () => {
               face="simple"
               skinColor="#F2CCA8"
               pose="talk"
-              position={[1.8, 0.2, -6.0]}
-              rotation={[0, -0.2, 0]}
+              position={[1.2, 0.2, -6.0]}
+              rotation={[0, -0.18, 0]}
             />
           </>
         )}
@@ -315,6 +315,19 @@ export const MidnightRadioShort: React.FC = () => {
           />
         )}
 
+        {/* SHOT 15: Realization: sunny town, hospital truth */}
+        {shotIdx === 15 && (
+          <RobloxSeedCharacter
+            outfit="Casual_GreyHoodie"
+            hair="Black_Messy_Anime"
+            face="shocked"
+            skinColor="#F2CCA8"
+            pose="shocked"
+            position={[0, 0.2, -6.2]}
+            rotation={[0, 0, 0]}
+          />
+        )}
+
         {/* SHOTS 16-18: Next midnight alone by radio, untying rope */}
         {shotIdx >= 16 && (
           <>
@@ -324,10 +337,10 @@ export const MidnightRadioShort: React.FC = () => {
               face={shotIdx === 18 ? 'calmSmile' : 'tired'}
               skinColor="#F2CCA8"
               pose="sit"
-              position={[-2.5, 0.0, -6.4]}
-              rotation={[0, 0.45, 0]}
+              position={[-1.5, 0.15, -7.7]}
+              rotation={[0, 0.3, 0]}
             />
-            <WristRopeProp position={[-1.4, 1.7, -5.8]} dropped={shotIdx === 18} length={1.2} />
+            <WristRopeProp position={[-0.9, 1.72, -6.1]} dropped={shotIdx === 18} length={1.2} />
           </>
         )}
       </ThreeCanvas>
