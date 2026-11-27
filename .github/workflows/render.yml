@@ -14,15 +14,20 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v4
 
-      - name: Set up Node.js 20
+      - name: Set up Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+
+      - name: Install Chromium
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y chromium-browser
 
       - name: Install Python TTS dependencies
         run: |
@@ -31,9 +36,9 @@ jobs:
       - name: Download Kokoro models
         run: |
           mkdir -p models
-          wget -q --show-progress -O models/kokoro-v1.0.onnx \
+          wget -q -O models/kokoro-v1.0.onnx \
             "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx"
-          wget -q --show-progress -O models/voices-v1.0.bin \
+          wget -q -O models/voices-v1.0.bin \
             "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin"
 
       - name: Generate Kokoro TTS audio & cues
@@ -46,18 +51,15 @@ jobs:
       - name: Install Node dependencies
         run: npm install
 
-      - name: Install Remotion renderer dependencies
-        run: npx remotion install
-
       - name: Create output directory
         run: mkdir -p out
 
       - name: Render SuperpowerTownShort MP4
         run: |
           npx remotion render src/index.ts SuperpowerTownShort out/superpower-town.mp4 \
+            --browser-executable=$(which chromium-browser) \
             --gl=swiftshader \
-            --concurrency=2 \
-            --log=verbose
+            --concurrency=2
 
       - name: Upload MP4 artifact
         uses: actions/upload-artifact@v4
