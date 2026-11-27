@@ -1,0 +1,202 @@
+{
+  "fps": 30,
+  "sampleRate": 24000,
+  "durationInSeconds": 81.57,
+  "durationInFrames": 2447,
+  "voice": "am_adam",
+  "baseSpeed": 1.0,
+  "pitchSpeedFactor": 1.12,
+  "beatTimings": [
+    {
+      "id": "hook_1",
+      "scene": "hook",
+      "speaker": "narrator",
+      "text": "In this town, every night at midnight, the radio reads three names. By morning, those people are gone.",
+      "startFrame": 5,
+      "endFrame": 125,
+      "startSec": 0.167,
+      "endSec": 4.167
+    },
+    {
+      "id": "hook_2",
+      "scene": "hook",
+      "speaker": "narrator",
+      "text": "Every house has to have a radio\u2014it is the law. At eleven fifty-nine, families sit at the kitchen table and hold hands.",
+      "startFrame": 128,
+      "endFrame": 268,
+      "startSec": 4.267,
+      "endSec": 8.933
+    },
+    {
+      "id": "hook_3",
+      "scene": "hook",
+      "speaker": "narrator",
+      "text": "Nobody says good night here. We say, See you in the morning.",
+      "startFrame": 271,
+      "endFrame": 361,
+      "startSec": 9.033,
+      "endSec": 12.033
+    },
+    {
+      "id": "world_1",
+      "scene": "world",
+      "speaker": "narrator",
+      "text": "Mr. Hale smashed his radio so he would never hear his name. They read it on everyone else's. He was gone by breakfast.",
+      "startFrame": 364,
+      "endFrame": 509,
+      "startSec": 12.133,
+      "endSec": 16.967
+    },
+    {
+      "id": "world_2",
+      "scene": "world",
+      "speaker": "narrator",
+      "text": "It is just me and my little brother Leo now. Mom is away, and Leo is six. Every night, he leaves the porch light on for her.",
+      "startFrame": 512,
+      "endFrame": 657,
+      "startSec": 17.067,
+      "endSec": 21.9
+    },
+    {
+      "id": "world_3",
+      "scene": "world",
+      "speaker": "narrator",
+      "text": "There is no hospital here, no cemetery. Nobody here gets sick. Nobody dies. They just get called.",
+      "startFrame": 660,
+      "endFrame": 775,
+      "startSec": 22.0,
+      "endSec": 25.833
+    },
+    {
+      "id": "world_4",
+      "scene": "world",
+      "speaker": "narrator",
+      "text": "And under everything, there is this soft beeping nobody else hears. Leo and I have the same scar on our foreheads. From the storm, he says.",
+      "startFrame": 778,
+      "endFrame": 923,
+      "startSec": 25.933,
+      "endSec": 30.767
+    },
+    {
+      "id": "stakes_1",
+      "scene": "stakes",
+      "speaker": "radio",
+      "text": "Then, one night, the radio crackled. Margaret Olsen. David Kim. Leo Carter.",
+      "startFrame": 926,
+      "endFrame": 1016,
+      "startSec": 30.867,
+      "endSec": 33.867
+    },
+    {
+      "id": "stakes_2",
+      "scene": "stakes",
+      "speaker": "narrator",
+      "text": "Leo looked at me. He did not cry. I did. I tied a rope from his wrist to mine and knotted it three times.",
+      "startFrame": 1019,
+      "endFrame": 1164,
+      "startSec": 33.967,
+      "endSec": 38.8
+    },
+    {
+      "id": "stakes_3",
+      "scene": "stakes",
+      "speaker": "narrator",
+      "text": "I carried him to the cellar and shoved a heavy shelf against the door. If the radio wanted my brother, it would have to take me too.",
+      "startFrame": 1167,
+      "endFrame": 1312,
+      "startSec": 38.9,
+      "endSec": 43.733
+    },
+    {
+      "id": "climax_1",
+      "scene": "climax",
+      "speaker": "narrator",
+      "text": "At two a.m., his hand went cold. At three, I could see the floor right through his fingers.",
+      "startFrame": 1315,
+      "endFrame": 1435,
+      "startSec": 43.833,
+      "endSec": 47.833
+    },
+    {
+      "id": "climax_2",
+      "scene": "climax",
+      "speaker": "leo",
+      "text": "I wrapped him in every blanket we had and made him count with me. At four, he smiled. Eli, I can hear Mom.",
+      "startFrame": 1438,
+      "endFrame": 1583,
+      "startSec": 47.933,
+      "endSec": 52.767
+    },
+    {
+      "id": "climax_3",
+      "scene": "climax",
+      "speaker": "me",
+      "text": "Do not listen, I said. Stay with me! The beeping got louder and louder.",
+      "startFrame": 1586,
+      "endFrame": 1686,
+      "startSec": 52.867,
+      "endSec": 56.2
+    },
+    {
+      "id": "climax_4",
+      "scene": "climax",
+      "speaker": "narrator",
+      "text": "At sunrise, I was holding him as tight as I could. And then I was not holding anything. The rope dropped to the floor, still knotted.",
+      "startFrame": 1689,
+      "endFrame": 1834,
+      "startSec": 56.3,
+      "endSec": 61.133
+    },
+    {
+      "id": "twist_1",
+      "scene": "twist",
+      "speaker": "leo",
+      "text": "Then, from somewhere above the sky, I heard him. Eli? Can you hear me? Mom, his finger moved! Eli, wake up!",
+      "startFrame": 1837,
+      "endFrame": 1972,
+      "startSec": 61.233,
+      "endSec": 65.733
+    },
+    {
+      "id": "twist_2",
+      "scene": "twist",
+      "speaker": "narrator",
+      "text": "The storm. The scars. There was no hospital here because we were already in one. The radio never took anyone\u2014it sent them home.",
+      "startFrame": 1975,
+      "endFrame": 2120,
+      "startSec": 65.833,
+      "endSec": 70.667
+    },
+    {
+      "id": "finale_1",
+      "scene": "finale",
+      "speaker": "narrator",
+      "text": "And I had spent the whole night holding my brother back. The next midnight, I sat by the radio alone.",
+      "startFrame": 2123,
+      "endFrame": 2253,
+      "startSec": 70.767,
+      "endSec": 75.1
+    },
+    {
+      "id": "finale_2",
+      "scene": "finale",
+      "speaker": "radio",
+      "text": "Eli Carter.",
+      "startFrame": 2256,
+      "endFrame": 2331,
+      "startSec": 75.2,
+      "endSec": 77.7
+    },
+    {
+      "id": "finale_3",
+      "scene": "finale",
+      "speaker": "narrator",
+      "text": "I untied the rope from my wrist. And this time, I let go.",
+      "startFrame": 2334,
+      "endFrame": 2429,
+      "startSec": 77.8,
+      "endSec": 80.967
+    }
+  ],
+  "captions": []
+}

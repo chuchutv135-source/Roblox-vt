@@ -5,12 +5,21 @@ import {PartyLawShort, PARTY_LAW_DURATION} from './scenes/PartyLawShort';
 import {SmileLawShort, SMILE_LAW_DURATION} from './scenes/SmileLawShort';
 import {OneDollarLawShort, ONE_DOLLAR_LAW_DURATION} from './scenes/OneDollarLawShort';
 import {SuperpowerTownShort, SUPERPOWER_TOWN_DURATION} from './scenes/SuperpowerTownShort';
+import {MidnightRadioShort, MIDNIGHT_RADIO_DURATION} from './scenes/MidnightRadioShort';
 import {RobloxShowcase} from './scenes/RobloxShowcase';
 import {ShowcaseOutfitsWide, ShowcaseStillsPortrait} from './scenes/ShowcaseStills';
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="MidnightRadioShort"
+        component={MidnightRadioShort}
+        durationInFrames={MIDNIGHT_RADIO_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
       <Composition
         id="SuperpowerTownShort"
         component={SuperpowerTownShort}

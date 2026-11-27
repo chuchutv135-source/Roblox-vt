@@ -1,4 +1,4 @@
-name: Render Superpower Town Short
+name: Render Midnight Radio Short
 
 on:
   push:
@@ -44,9 +44,12 @@ jobs:
       - name: Generate Kokoro TTS audio & cues
         run: |
           python scripts/generate-kokoro-tts.py \
-            --script stories/superpower-town.json \
-            --out-wav public/audio/superpower-town.wav \
-            --out-json src/data/superpower-town-cues.json
+            --script stories/midnight-radio.json \
+            --out-wav public/audio/midnight-radio.wav \
+            --out-json src/data/midnight-radio-cues.json \
+            --pitch-factor 1.12 \
+            --base-speed 1.0 \
+            --mood eerie
 
       - name: Install Node dependencies
         run: npm install
@@ -54,16 +57,11 @@ jobs:
       - name: Create output directory
         run: mkdir -p out
 
-      - name: Find Chrome executable
-        run: |
-          which google-chrome-stable || which google-chrome || which chromium-browser
-          google-chrome-stable --version || google-chrome --version || true
-
-      - name: Render SuperpowerTownShort MP4
+      - name: Render MidnightRadioShort MP4
         run: |
           CHROME=$(which google-chrome-stable 2>/dev/null || which google-chrome 2>/dev/null || which chromium-browser 2>/dev/null)
           xvfb-run --server-args="-screen 0 1920x1080x24" \
-            npx remotion render src/index.ts SuperpowerTownShort out/superpower-town.mp4 \
+            npx remotion render src/index.ts MidnightRadioShort out/midnight-radio.mp4 \
             --browser-executable="$CHROME" \
             --gl=angle \
             --concurrency=1
@@ -71,6 +69,6 @@ jobs:
       - name: Upload MP4 artifact
         uses: actions/upload-artifact@v4
         with:
-          name: superpower-town-mp4
-          path: out/superpower-town.mp4
+          name: midnight-radio-mp4
+          path: out/midnight-radio.mp4
           retention-days: 7

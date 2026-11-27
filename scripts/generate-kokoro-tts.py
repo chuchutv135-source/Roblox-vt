@@ -169,11 +169,65 @@ def synth_sfx(kind: str, sr: int = SR) -> np.ndarray:
         fade = np.minimum(1.0, t / 0.35) * np.minimum(1.0, (1.8 - t) / 0.6)
         return (sig * fade * 0.18).astype(np.float32)
 
+    if kind == "radio_static":
+        n = int(sr * 0.55)
+        t = np.arange(n, dtype=np.float32) / sr
+        rng = np.random.default_rng(42)
+        noise = rng.standard_normal(n).astype(np.float32)
+        # Band-limited crackle + low 60Hz hum
+        hum = np.sin(2 * np.pi * 120.0 * t) * 0.25
+        fade = np.minimum(1.0, t / 0.05) * np.minimum(1.0, (0.55 - t) / 0.15)
+        return ((noise * 0.12 + hum * 0.08) * fade).astype(np.float32)
+
+    if kind == "monitor_beep":
+        n = int(sr * 0.32)
+        t = np.arange(n, dtype=np.float32) / sr
+        fade = np.minimum(1.0, t / 0.01) * np.minimum(1.0, (0.32 - t) / 0.08)
+        return (np.sin(2 * np.pi * 1046.5 * t) * fade * 0.11).astype(np.float32)
+
+    if kind == "midnight_chime":
+        n = int(sr * 1.2)
+        t = np.arange(n, dtype=np.float32) / sr
+        sig = np.sin(2 * np.pi * 220.0 * t) * 0.6 + np.sin(2 * np.pi * 330.0 * t) * 0.3
+        fade = np.minimum(1.0, t / 0.03) * np.exp(-t * 2.5)
+        return (sig * fade * 0.18).astype(np.float32)
+
+    if kind == "rope_drop":
+        n = int(sr * 0.35)
+        t = np.arange(n, dtype=np.float32) / sr
+        rng = np.random.default_rng(99)
+        thump = np.sin(2 * np.pi * 95.0 * t) * np.exp(-t * 14.0)
+        rustle = rng.standard_normal(n).astype(np.float32) * np.exp(-t * 10.0) * 0.15
+        return ((thump * 0.2 + rustle) * 0.8).astype(np.float32)
+
     return np.zeros(1, dtype=np.float32)
 
 
-def generate_bgm(total_samples: int, climax_sample: int, finale_sample: int) -> np.ndarray:
+def generate_bgm(total_samples: int, climax_sample: int, finale_sample: int, mood: str = "quirky") -> np.ndarray:
     out = np.zeros(total_samples, dtype=np.float32)
+    if mood == "eerie":
+        t = np.arange(total_samples, dtype=np.float32) / SR
+        # Warm low cinematic pad (D minor -> F major swell in finale)
+        drone = (
+            0.5 * np.sin(2 * np.pi * 73.42 * t)
+            + 0.35 * np.sin(2 * np.pi * 110.0 * t)
+            + 0.2 * np.sin(2 * np.pi * 146.83 * t)
+        )
+        # Subtle hospital monitor pulse every 1.4s
+        pulse_period = int(SR * 1.4)
+        beep_len = int(SR * 0.14)
+        bt = np.arange(beep_len, dtype=np.float32) / SR
+        beep_wave = np.sin(2 * np.pi * 1046.5 * bt) * np.minimum(1.0, bt / 0.01) * np.minimum(1.0, (0.14 - bt) / 0.05)
+        for p in range(int(SR * 2.0), total_samples - beep_len, pulse_period):
+            amp = 0.035 if p >= climax_sample and p < finale_sample else 0.015
+            out[p : p + beep_len] += beep_wave * amp
+        out += drone * 0.022
+        fade_in = min(int(SR * 1.0), total_samples)
+        fade_out = min(int(SR * 1.5), total_samples)
+        out[:fade_in] *= np.linspace(0.0, 1.0, fade_in, dtype=np.float32)
+        out[-fade_out:] *= np.linspace(1.0, 0.0, fade_out, dtype=np.float32)
+        return out.astype(np.float32)
+
     step_samples = int(SR * 0.22)
     pat_quirky = [220.0, 261.63, 329.63, 293.66, 220.0, 246.94, 329.63, 392.00]
     pat_tense = [146.83, 174.61, 220.0, 207.65, 146.83, 174.61, 233.08, 220.0]
@@ -207,17 +261,27 @@ def main():
     parser.add_argument("--base-speed", type=float, default=DEFAULT_BASE_SPEED)
     parser.add_argument("--pitch-factor", type=float, default=DEFAULT_PITCH_SPEED_FACTOR)
     parser.add_argument("--no-bgm", action="store_true", help="Skip synthetic BGM so external song can be mixed in Remotion")
+    parser.add_argument("--mood", type=str, default="quirky", choices=["quirky", "eerie"], help="BGM mood preset")
     args = parser.parse_args()
 
     beats = DEFAULT_BEATS
+    mood = args.mood
     if args.script:
         raw_cfg = json.loads(Path(args.script).read_text(encoding="utf-8"))
-        beats = raw_cfg["beats"] if isinstance(raw_cfg, dict) else raw_cfg
+        if isinstance(raw_cfg, dict):
+            beats = raw_cfg["beats"]
+            mood = raw_cfg.get("mood", mood)
+            if args.pitch_factor == DEFAULT_PITCH_SPEED_FACTOR and "pitchSpeedFactor" in raw_cfg:
+                args.pitch_factor = float(raw_cfg["pitchSpeedFactor"])
+            if args.base_speed == DEFAULT_BASE_SPEED and "baseSpeed" in raw_cfg:
+                args.base_speed = float(raw_cfg["baseSpeed"])
+        else:
+            beats = raw_cfg
 
-    print(f"Loading Kokoro ONNX ({args.voice}, base_speed={args.base_speed}, pitch_factor={args.pitch_factor})...")
+    print(f"Loading Kokoro ONNX ({args.voice}, base_speed={args.base_speed}, pitch_factor={args.pitch_factor}, mood={mood})...")
     kokoro = Kokoro(str(MODEL_PATH), str(VOICES_PATH))
 
-    pause_samples = int(SR * 0.075)
+    default_pause_samples = int(SR * 0.075)
     lead_in_samples = int(SR * 0.16)
     tail_samples = int(SR * 0.80)
 
@@ -238,6 +302,11 @@ def main():
         assert sample_rate == SR
         trimmed = trim_silence(raw)
         shifted = pitch_and_speed_shift(trimmed, args.pitch_factor * extra_pitch)
+        # Smooth 5ms fade-in / fade-out to eliminate any click/pop at clip boundaries
+        fade_len = min(int(SR * 0.005), len(shifted) // 4)
+        if fade_len > 1:
+            shifted[:fade_len] *= np.linspace(0.0, 1.0, fade_len, dtype=np.float32)
+            shifted[-fade_len:] *= np.linspace(1.0, 0.0, fade_len, dtype=np.float32)
         peak = float(np.max(np.abs(shifted))) or 1.0
         shifted = (shifted / peak) * 0.86
 
@@ -274,6 +343,7 @@ def main():
             })
             sub_cursor += dur_s
 
+        pause_samples = int(SR * (float(beat["pauseMs"]) / 1000.0)) if "pauseMs" in beat else default_pause_samples
         voice_segments.append(shifted)
         voice_segments.append(np.zeros(pause_samples, dtype=np.float32))
         cursor = end_sample + pause_samples
@@ -289,7 +359,7 @@ def main():
     if args.no_bgm:
         mix = voice_track.copy()
     else:
-        bgm = generate_bgm(total_samples, int(climax_bt["startSec"] * SR), int(finale_bt["startSec"] * SR))
+        bgm = generate_bgm(total_samples, int(climax_bt["startSec"] * SR), int(finale_bt["startSec"] * SR), mood=mood)
         mix = voice_track + bgm
     for s_pos, s_kind in sfx_events:
         sfx = synth_sfx(s_kind, SR)

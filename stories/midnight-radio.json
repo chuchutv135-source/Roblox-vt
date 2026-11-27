@@ -1,0 +1,167 @@
+{
+  "title": "The Midnight Radio",
+  "slug": "midnight-radio",
+  "voice": "am_adam",
+  "baseSpeed": 1.0,
+  "pitchSpeedFactor": 1.12,
+  "mood": "eerie",
+  "beats": [
+    {
+      "id": "hook_1",
+      "scene": "hook",
+      "speaker": "narrator",
+      "text": "In this town, every night at midnight, the radio reads three names. By morning, those people are gone.",
+      "sfx": "midnight_chime",
+      "pauseMs": 120
+    },
+    {
+      "id": "hook_2",
+      "scene": "hook",
+      "speaker": "narrator",
+      "text": "Every house has to have a radio—it is the law. At eleven fifty-nine, families sit at the kitchen table and hold hands.",
+      "sfx": "tick",
+      "pauseMs": 100
+    },
+    {
+      "id": "hook_3",
+      "scene": "hook",
+      "speaker": "narrator",
+      "text": "Nobody says good night here. We say, See you in the morning.",
+      "sfx": "soft_drop",
+      "pauseMs": 140
+    },
+    {
+      "id": "world_1",
+      "scene": "world",
+      "speaker": "narrator",
+      "text": "Mr. Hale smashed his radio so he would never hear his name. They read it on everyone else's. He was gone by breakfast.",
+      "sfx": "boom",
+      "pauseMs": 140
+    },
+    {
+      "id": "world_2",
+      "scene": "world",
+      "speaker": "narrator",
+      "text": "It is just me and my little brother Leo now. Mom is away, and Leo is six. Every night, he leaves the porch light on for her.",
+      "sfx": "chime",
+      "pauseMs": 120
+    },
+    {
+      "id": "world_3",
+      "scene": "world",
+      "speaker": "narrator",
+      "text": "There is no hospital here, no cemetery. Nobody here gets sick. Nobody dies. They just get called.",
+      "sfx": "monitor_beep",
+      "pauseMs": 120
+    },
+    {
+      "id": "world_4",
+      "scene": "world",
+      "speaker": "narrator",
+      "text": "And under everything, there is this soft beeping nobody else hears. Leo and I have the same scar on our foreheads. From the storm, he says.",
+      "sfx": "monitor_beep",
+      "pauseMs": 180
+    },
+    {
+      "id": "stakes_1",
+      "scene": "stakes",
+      "speaker": "radio",
+      "text": "Then, one night, the radio crackled. Margaret Olsen. David Kim. Leo Carter.",
+      "sfx": "radio_static",
+      "pitchBoost": 0.93,
+      "pauseMs": 220
+    },
+    {
+      "id": "stakes_2",
+      "scene": "stakes",
+      "speaker": "narrator",
+      "text": "Leo looked at me. He did not cry. I did. I tied a rope from his wrist to mine and knotted it three times.",
+      "sfx": "soft_drop",
+      "pauseMs": 100
+    },
+    {
+      "id": "stakes_3",
+      "scene": "stakes",
+      "speaker": "narrator",
+      "text": "I carried him to the cellar and shoved a heavy shelf against the door. If the radio wanted my brother, it would have to take me too.",
+      "sfx": "boom",
+      "pauseMs": 150
+    },
+    {
+      "id": "climax_1",
+      "scene": "climax",
+      "speaker": "narrator",
+      "text": "At two a.m., his hand went cold. At three, I could see the floor right through his fingers.",
+      "sfx": "monitor_beep",
+      "pauseMs": 120
+    },
+    {
+      "id": "climax_2",
+      "scene": "climax",
+      "speaker": "leo",
+      "text": "I wrapped him in every blanket we had and made him count with me. At four, he smiled. Eli, I can hear Mom.",
+      "sfx": "chime",
+      "pitchBoost": 1.12,
+      "pauseMs": 100
+    },
+    {
+      "id": "climax_3",
+      "scene": "climax",
+      "speaker": "me",
+      "text": "Do not listen, I said. Stay with me! The beeping got louder and louder.",
+      "sfx": "monitor_beep",
+      "pitchBoost": 1.03,
+      "pauseMs": 140
+    },
+    {
+      "id": "climax_4",
+      "scene": "climax",
+      "speaker": "narrator",
+      "text": "At sunrise, I was holding him as tight as I could. And then I was not holding anything. The rope dropped to the floor, still knotted.",
+      "sfx": "rope_drop",
+      "pauseMs": 220
+    },
+    {
+      "id": "twist_1",
+      "scene": "twist",
+      "speaker": "leo",
+      "text": "Then, from somewhere above the sky, I heard him. Eli? Can you hear me? Mom, his finger moved! Eli, wake up!",
+      "sfx": "monitor_beep",
+      "pitchBoost": 1.12,
+      "pauseMs": 180
+    },
+    {
+      "id": "twist_2",
+      "scene": "twist",
+      "speaker": "narrator",
+      "text": "The storm. The scars. There was no hospital here because we were already in one. The radio never took anyone—it sent them home.",
+      "sfx": "finale_swell",
+      "pauseMs": 160
+    },
+    {
+      "id": "finale_1",
+      "scene": "finale",
+      "speaker": "narrator",
+      "text": "And I had spent the whole night holding my brother back. The next midnight, I sat by the radio alone.",
+      "sfx": "midnight_chime",
+      "pauseMs": 280
+    },
+    {
+      "id": "finale_2",
+      "scene": "finale",
+      "speaker": "radio",
+      "text": "Eli Carter.",
+      "sfx": "radio_static",
+      "pitchBoost": 0.92,
+      "pauseMs": 280
+    },
+    {
+      "id": "finale_3",
+      "scene": "finale",
+      "speaker": "narrator",
+      "text": "I untied the rope from my wrist. And this time, I let go.",
+      "sfx": "finale_swell",
+      "pauseMs": 200
+    }
+  ]
+}
