@@ -1,0 +1,22 @@
+{
+  "durationInFrames": 1920,
+  "fps": 30,
+  "beatTimings": [
+    {"id": "hook_1",   "scene": "hook",    "text": "In this world, everyone unlocks a superpower the moment they turn 16.", "startFrame": 0,    "endFrame": 119},
+    {"id": "hook_2",   "scene": "hook",    "text": "Flying, invisibility, super strength — the possibilities were endless.", "startFrame": 120,  "endFrame": 239},
+    {"id": "world_1",  "scene": "world",   "text": "My best friend Jake turned 16 and could move anything with his mind.", "startFrame": 240,  "endFrame": 359},
+    {"id": "world_2",  "scene": "world",   "text": "My sister turned 16 and ran faster than any car on the highway.", "startFrame": 360,  "endFrame": 479},
+    {"id": "world_3",  "scene": "world",   "text": "Some kids got weird ones. Dave could only control cheese.", "startFrame": 480,  "endFrame": 599},
+    {"id": "stakes_1", "scene": "stakes",  "text": "My 16th birthday was tomorrow. I hadn't slept in three days.", "startFrame": 600,  "endFrame": 719},
+    {"id": "stakes_2", "scene": "stakes",  "text": "What if I got something useless? What if I got nothing at all?", "startFrame": 720,  "endFrame": 839},
+    {"id": "stakes_3", "scene": "stakes",  "text": "Mom had telekinesis. Dad had super strength. The pressure was real.", "startFrame": 840,  "endFrame": 959},
+    {"id": "climax_1", "scene": "climax",  "text": "Midnight struck. My whole body buzzed with energy.", "startFrame": 960,  "endFrame": 1079},
+    {"id": "climax_2", "scene": "climax",  "text": "I reached out... and nothing happened. No fire. No flight. Nothing.", "startFrame": 1080, "endFrame": 1199},
+    {"id": "climax_3", "scene": "climax",  "text": "I stood there while everyone watched. Completely still. Completely silent.", "startFrame": 1200, "endFrame": 1319},
+    {"id": "twist_1",  "scene": "twist",   "text": "Then Jake gasped. Your power. I can feel it reaching into mine.", "startFrame": 1320, "endFrame": 1439},
+    {"id": "twist_2",  "scene": "twist",   "text": "I reached toward Jake and suddenly felt his telekinesis flood into me.", "startFrame": 1440, "endFrame": 1559},
+    {"id": "twist_3",  "scene": "twist",   "text": "I turned to my sister — felt her speed. To Dad — his strength. All of it.", "startFrame": 1560, "endFrame": 1679},
+    {"id": "finale_1", "scene": "finale",  "text": "I wasn't powerless. I was something else entirely.", "startFrame": 1680, "endFrame": 1799},
+    {"id": "finale_2", "scene": "finale",  "text": "Everyone unlocks ONE power at sixteen. I unlocked everyone's.", "startFrame": 1800, "endFrame": 1919}
+  ]
+}

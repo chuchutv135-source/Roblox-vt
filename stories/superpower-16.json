@@ -1,0 +1,105 @@
+{
+  "title": "Superpower 16 Short",
+  "mood": "energetic",
+  "voice": "am_adam",
+  "pitchSpeedFactor": 1.35,
+  "baseSpeed": 1.02,
+  "beats": [
+    {
+      "id": "hook_1",
+      "scene": "hook",
+      "text": "In this world, everyone unlocks a superpower the moment they turn 16.",
+      "sfx": "chime"
+    },
+    {
+      "id": "hook_2",
+      "scene": "hook",
+      "text": "Flying, invisibility, super strength — the possibilities were endless.",
+      "sfx": "whoosh"
+    },
+    {
+      "id": "world_1",
+      "scene": "world",
+      "text": "My best friend Jake turned 16 and could move anything with his mind.",
+      "sfx": "pop"
+    },
+    {
+      "id": "world_2",
+      "scene": "world",
+      "text": "My sister turned 16 and ran faster than any car on the highway.",
+      "sfx": "whoosh"
+    },
+    {
+      "id": "world_3",
+      "scene": "world",
+      "text": "Some kids got weird ones. Dave could only control cheese.",
+      "sfx": "pop"
+    },
+    {
+      "id": "stakes_1",
+      "scene": "stakes",
+      "text": "My 16th birthday was tomorrow. I hadn't slept in three days.",
+      "sfx": "tick"
+    },
+    {
+      "id": "stakes_2",
+      "scene": "stakes",
+      "text": "What if I got something useless? What if I got nothing at all?",
+      "sfx": "tick"
+    },
+    {
+      "id": "stakes_3",
+      "scene": "stakes",
+      "text": "Mom had telekinesis. Dad had super strength. The pressure was real.",
+      "sfx": "boom"
+    },
+    {
+      "id": "climax_1",
+      "scene": "climax",
+      "text": "Midnight struck. My whole body buzzed with energy.",
+      "sfx": "chime"
+    },
+    {
+      "id": "climax_2",
+      "scene": "climax",
+      "text": "I reached out... and nothing happened. No fire. No flight. Nothing.",
+      "sfx": "tick"
+    },
+    {
+      "id": "climax_3",
+      "scene": "climax",
+      "text": "I stood there while everyone watched. Completely still. Completely silent.",
+      "sfx": "soft_drop"
+    },
+    {
+      "id": "twist_1",
+      "scene": "twist",
+      "text": "Then Jake gasped. Your power. I can feel it reaching into mine.",
+      "sfx": "scan"
+    },
+    {
+      "id": "twist_2",
+      "scene": "twist",
+      "text": "I reached toward Jake and suddenly felt his telekinesis flood into me.",
+      "sfx": "finale_swell"
+    },
+    {
+      "id": "twist_3",
+      "scene": "twist",
+      "text": "I turned to my sister — felt her speed. To Dad — his strength. All of it.",
+      "sfx": "finale_swell"
+    },
+    {
+      "id": "finale_1",
+      "scene": "finale",
+      "text": "I wasn't powerless. I was something else entirely.",
+      "sfx": "chime"
+    },
+    {
+      "id": "finale_2",
+      "scene": "finale",
+      "text": "Everyone unlocks ONE power at sixteen. I unlocked everyone's.",
+      "sfx": "finale_swell"
+    }
+  ]
+}

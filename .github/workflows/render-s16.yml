@@ -1,0 +1,73 @@
+name: Render Superpower 16 Short
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y xvfb libgbm1 libasound2t64
+
+      - name: Install Python TTS dependencies
+        run: |
+          pip install kokoro-onnx onnxruntime numpy soundfile scipy
+
+      - name: Download Kokoro models
+        run: |
+          mkdir -p models
+          wget -q -O models/kokoro-v1.0.onnx \
+            "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx"
+          wget -q -O models/voices-v1.0.bin \
+            "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin"
+
+      - name: Generate Kokoro TTS audio & cues
+        run: |
+          python scripts/generate-kokoro-tts.py \
+            --script stories/superpower-16.json \
+            --out-wav public/audio/superpower-16.wav \
+            --out-json src/data/superpower-16-cues.json \
+            --pitch-factor 1.35 \
+            --base-speed 1.02
+
+      - name: Install Node dependencies
+        run: npm install
+
+      - name: Create output directory
+        run: mkdir -p out
+
+      - name: Render Superpower16Short MP4
+        run: |
+          CHROME=$(which google-chrome-stable 2>/dev/null || which google-chrome 2>/dev/null || which chromium-browser 2>/dev/null)
+          xvfb-run --server-args="-screen 0 1920x1080x24" \
+            npx remotion render src/index.ts Superpower16Short out/superpower-16.mp4 \
+            --browser-executable="$CHROME" \
+            --gl=angle \
+            --concurrency=1
+
+      - name: Upload MP4 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: superpower-16-mp4
+          path: out/superpower-16.mp4
+          retention-days: 7
