@@ -1,0 +1,112 @@
+{
+  "title": "Everyone Has a Unique Superpower",
+  "slug": "superpower-town",
+  "voice": "am_adam",
+  "baseSpeed": 1.02,
+  "pitchSpeedFactor": 1.25,
+  "beats": [
+    {
+      "id": "hook_1",
+      "scene": "hook",
+      "speaker": "narrator",
+      "text": "In this town, everyone is born with one unique superpower.",
+      "sfx": "chime"
+    },
+    {
+      "id": "hook_2",
+      "scene": "hook",
+      "speaker": "mayor",
+      "text": "And every year, the Town Scanner ranks who is HERO-TIER and who is TRASH!",
+      "sfx": "gavel",
+      "pitchBoost": 1.03
+    },
+    {
+      "id": "world_1",
+      "scene": "world",
+      "speaker": "narrator",
+      "text": "My neighbor Leo can lift entire trucks with just ONE finger.",
+      "sfx": "boom"
+    },
+    {
+      "id": "world_2",
+      "scene": "world",
+      "speaker": "narrator",
+      "text": "Maya runs so fast she leaves bright lightning bolts down Main Street.",
+      "sfx": "pop"
+    },
+    {
+      "id": "world_3",
+      "scene": "world",
+      "speaker": "narrator",
+      "text": "Even the baker shoots blazing fireballs straight from his hands to toast bread.",
+      "sfx": "boom"
+    },
+    {
+      "id": "stakes_1",
+      "scene": "stakes",
+      "speaker": "narrator",
+      "text": "And then there is me—my superpower is bending ONE tiny metal spoon.",
+      "sfx": "soft_drop"
+    },
+    {
+      "id": "stakes_2",
+      "scene": "stakes",
+      "speaker": "leo",
+      "text": "BRO! A spoon?! You are getting banished to the Scrub Zone!",
+      "sfx": "warn_beep",
+      "pitchBoost": 1.04
+    },
+    {
+      "id": "stakes_3",
+      "scene": "stakes",
+      "speaker": "me",
+      "text": "Hey, at least I never accidentally set my own kitchen on fire!",
+      "sfx": "tick",
+      "pitchBoost": 1.02
+    },
+    {
+      "id": "climax_1",
+      "scene": "climax",
+      "speaker": "narrator",
+      "text": "Suddenly, the ground shook as a giant rogue robot crashed into City Hall!",
+      "sfx": "alarm"
+    },
+    {
+      "id": "climax_2",
+      "scene": "climax",
+      "speaker": "mayor",
+      "text": "HELP! Its titanium armor is blocking every laser and punch!",
+      "sfx": "siren_full",
+      "pitchBoost": 1.04
+    },
+    {
+      "id": "twist_1",
+      "scene": "twist",
+      "speaker": "narrator",
+      "text": "Leo and Maya bounced right off—then I realized that giant robot was made of METAL!",
+      "sfx": "scan"
+    },
+    {
+      "id": "twist_2",
+      "scene": "twist",
+      "speaker": "me",
+      "text": "Wait a second... my power is NOT spoons. It is ALL METAL!",
+      "sfx": "boom",
+      "pitchBoost": 1.04
+    },
+    {
+      "id": "finale_1",
+      "scene": "finale",
+      "speaker": "narrator",
+      "text": "I raised one hand and twisted that giant robot into a shiny metal pretzel!",
+      "sfx": "cuffs"
+    },
+    {
+      "id": "finale_2",
+      "scene": "finale",
+      "speaker": "narrator",
+      "text": "Now the Mayor begs ME to open his stubborn pickle jars every morning.",
+      "sfx": "finale_swell"
+    }
+  ]
+}

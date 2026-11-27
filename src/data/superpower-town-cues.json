@@ -1,0 +1,1185 @@
+{
+  "fps": 30,
+  "sampleRate": 24000,
+  "durationInSeconds": 51.93,
+  "durationInFrames": 1558,
+  "voice": "am_adam",
+  "baseSpeed": 1.02,
+  "pitchSpeedFactor": 1.25,
+  "beatTimings": [
+    {
+      "id": "hook_1",
+      "scene": "hook",
+      "speaker": "narrator",
+      "text": "In this town, everyone is born with one unique superpower.",
+      "startFrame": 5,
+      "endFrame": 101,
+      "startSec": 0.167,
+      "endSec": 3.367
+    },
+    {
+      "id": "hook_2",
+      "scene": "hook",
+      "speaker": "mayor",
+      "text": "And every year, the Town Scanner ranks who is HERO-TIER and who is TRASH!",
+      "startFrame": 103,
+      "endFrame": 218,
+      "startSec": 3.433,
+      "endSec": 7.267
+    },
+    {
+      "id": "world_1",
+      "scene": "world",
+      "speaker": "narrator",
+      "text": "My neighbor Leo can lift entire trucks with just ONE finger.",
+      "startFrame": 220,
+      "endFrame": 322,
+      "startSec": 7.333,
+      "endSec": 10.733
+    },
+    {
+      "id": "world_2",
+      "scene": "world",
+      "speaker": "narrator",
+      "text": "Maya runs so fast she leaves bright lightning bolts down Main Street.",
+      "startFrame": 324,
+      "endFrame": 432,
+      "startSec": 10.8,
+      "endSec": 14.4
+    },
+    {
+      "id": "world_3",
+      "scene": "world",
+      "speaker": "narrator",
+      "text": "Even the baker shoots blazing fireballs straight from his hands to toast bread.",
+      "startFrame": 434,
+      "endFrame": 548,
+      "startSec": 14.467,
+      "endSec": 18.267
+    },
+    {
+      "id": "stakes_1",
+      "scene": "stakes",
+      "speaker": "narrator",
+      "text": "And then there is me\u2014my superpower is bending ONE tiny metal spoon.",
+      "startFrame": 550,
+      "endFrame": 658,
+      "startSec": 18.333,
+      "endSec": 21.933
+    },
+    {
+      "id": "stakes_2",
+      "scene": "stakes",
+      "speaker": "leo",
+      "text": "BRO! A spoon?! You are getting banished to the Scrub Zone!",
+      "startFrame": 660,
+      "endFrame": 762,
+      "startSec": 22.0,
+      "endSec": 25.4
+    },
+    {
+      "id": "stakes_3",
+      "scene": "stakes",
+      "speaker": "me",
+      "text": "Hey, at least I never accidentally set my own kitchen on fire!",
+      "startFrame": 764,
+      "endFrame": 872,
+      "startSec": 25.467,
+      "endSec": 29.067
+    },
+    {
+      "id": "climax_1",
+      "scene": "climax",
+      "speaker": "narrator",
+      "text": "Suddenly, the ground shook as a giant rogue robot crashed into City Hall!",
+      "startFrame": 874,
+      "endFrame": 988,
+      "startSec": 29.133,
+      "endSec": 32.933
+    },
+    {
+      "id": "climax_2",
+      "scene": "climax",
+      "speaker": "mayor",
+      "text": "HELP! Its titanium armor is blocking every laser and punch!",
+      "startFrame": 990,
+      "endFrame": 1086,
+      "startSec": 33.0,
+      "endSec": 36.2
+    },
+    {
+      "id": "twist_1",
+      "scene": "twist",
+      "speaker": "narrator",
+      "text": "Leo and Maya bounced right off\u2014then I realized that giant robot was made of METAL!",
+      "startFrame": 1088,
+      "endFrame": 1203,
+      "startSec": 36.267,
+      "endSec": 40.1
+    },
+    {
+      "id": "twist_2",
+      "scene": "twist",
+      "speaker": "me",
+      "text": "Wait a second... my power is NOT spoons. It is ALL METAL!",
+      "startFrame": 1205,
+      "endFrame": 1313,
+      "startSec": 40.167,
+      "endSec": 43.767
+    },
+    {
+      "id": "finale_1",
+      "scene": "finale",
+      "speaker": "narrator",
+      "text": "I raised one hand and twisted that giant robot into a shiny metal pretzel!",
+      "startFrame": 1315,
+      "endFrame": 1430,
+      "startSec": 43.833,
+      "endSec": 47.667
+    },
+    {
+      "id": "finale_2",
+      "scene": "finale",
+      "speaker": "narrator",
+      "text": "Now the Mayor begs ME to open his stubborn pickle jars every morning.",
+      "startFrame": 1432,
+      "endFrame": 1546,
+      "startSec": 47.733,
+      "endSec": 51.533
+    }
+  ],
+  "captions": [
+    {
+      "text": "In",
+      "startFrame": 5,
+      "endFrame": 13,
+      "highlight": false
+    },
+    {
+      "text": "this",
+      "startFrame": 14,
+      "endFrame": 23,
+      "highlight": false
+    },
+    {
+      "text": "town,",
+      "startFrame": 24,
+      "endFrame": 32,
+      "highlight": false
+    },
+    {
+      "text": "everyone",
+      "startFrame": 33,
+      "endFrame": 42,
+      "highlight": false
+    },
+    {
+      "text": "is",
+      "startFrame": 43,
+      "endFrame": 52,
+      "highlight": false
+    },
+    {
+      "text": "born",
+      "startFrame": 53,
+      "endFrame": 61,
+      "highlight": false
+    },
+    {
+      "text": "with",
+      "startFrame": 62,
+      "endFrame": 71,
+      "highlight": false
+    },
+    {
+      "text": "one",
+      "startFrame": 72,
+      "endFrame": 80,
+      "highlight": false
+    },
+    {
+      "text": "unique",
+      "startFrame": 81,
+      "endFrame": 90,
+      "highlight": false
+    },
+    {
+      "text": "superpower.",
+      "startFrame": 91,
+      "endFrame": 100,
+      "highlight": false
+    },
+    {
+      "text": "And",
+      "startFrame": 103,
+      "endFrame": 110,
+      "highlight": false
+    },
+    {
+      "text": "every",
+      "startFrame": 111,
+      "endFrame": 118,
+      "highlight": false
+    },
+    {
+      "text": "year,",
+      "startFrame": 119,
+      "endFrame": 126,
+      "highlight": false
+    },
+    {
+      "text": "the",
+      "startFrame": 127,
+      "endFrame": 134,
+      "highlight": false
+    },
+    {
+      "text": "Town",
+      "startFrame": 135,
+      "endFrame": 143,
+      "highlight": false
+    },
+    {
+      "text": "Scanner",
+      "startFrame": 144,
+      "endFrame": 151,
+      "highlight": false
+    },
+    {
+      "text": "ranks",
+      "startFrame": 152,
+      "endFrame": 159,
+      "highlight": false
+    },
+    {
+      "text": "who",
+      "startFrame": 160,
+      "endFrame": 167,
+      "highlight": false
+    },
+    {
+      "text": "is",
+      "startFrame": 168,
+      "endFrame": 175,
+      "highlight": false
+    },
+    {
+      "text": "HERO-TIER",
+      "startFrame": 176,
+      "endFrame": 184,
+      "highlight": true
+    },
+    {
+      "text": "and",
+      "startFrame": 185,
+      "endFrame": 192,
+      "highlight": false
+    },
+    {
+      "text": "who",
+      "startFrame": 193,
+      "endFrame": 200,
+      "highlight": false
+    },
+    {
+      "text": "is",
+      "startFrame": 201,
+      "endFrame": 208,
+      "highlight": false
+    },
+    {
+      "text": "TRASH!",
+      "startFrame": 209,
+      "endFrame": 217,
+      "highlight": true
+    },
+    {
+      "text": "My",
+      "startFrame": 220,
+      "endFrame": 228,
+      "highlight": false
+    },
+    {
+      "text": "neighbor",
+      "startFrame": 229,
+      "endFrame": 237,
+      "highlight": false
+    },
+    {
+      "text": "Leo",
+      "startFrame": 238,
+      "endFrame": 246,
+      "highlight": false
+    },
+    {
+      "text": "can",
+      "startFrame": 247,
+      "endFrame": 256,
+      "highlight": false
+    },
+    {
+      "text": "lift",
+      "startFrame": 257,
+      "endFrame": 265,
+      "highlight": false
+    },
+    {
+      "text": "entire",
+      "startFrame": 266,
+      "endFrame": 274,
+      "highlight": false
+    },
+    {
+      "text": "trucks",
+      "startFrame": 275,
+      "endFrame": 283,
+      "highlight": false
+    },
+    {
+      "text": "with",
+      "startFrame": 284,
+      "endFrame": 293,
+      "highlight": false
+    },
+    {
+      "text": "just",
+      "startFrame": 294,
+      "endFrame": 302,
+      "highlight": false
+    },
+    {
+      "text": "ONE",
+      "startFrame": 303,
+      "endFrame": 311,
+      "highlight": true
+    },
+    {
+      "text": "finger.",
+      "startFrame": 312,
+      "endFrame": 321,
+      "highlight": false
+    },
+    {
+      "text": "Maya",
+      "startFrame": 324,
+      "endFrame": 332,
+      "highlight": false
+    },
+    {
+      "text": "runs",
+      "startFrame": 333,
+      "endFrame": 341,
+      "highlight": false
+    },
+    {
+      "text": "so",
+      "startFrame": 342,
+      "endFrame": 350,
+      "highlight": false
+    },
+    {
+      "text": "fast",
+      "startFrame": 351,
+      "endFrame": 359,
+      "highlight": false
+    },
+    {
+      "text": "she",
+      "startFrame": 360,
+      "endFrame": 368,
+      "highlight": false
+    },
+    {
+      "text": "leaves",
+      "startFrame": 369,
+      "endFrame": 377,
+      "highlight": false
+    },
+    {
+      "text": "bright",
+      "startFrame": 378,
+      "endFrame": 386,
+      "highlight": false
+    },
+    {
+      "text": "lightning",
+      "startFrame": 387,
+      "endFrame": 395,
+      "highlight": false
+    },
+    {
+      "text": "bolts",
+      "startFrame": 396,
+      "endFrame": 404,
+      "highlight": false
+    },
+    {
+      "text": "down",
+      "startFrame": 405,
+      "endFrame": 413,
+      "highlight": false
+    },
+    {
+      "text": "Main",
+      "startFrame": 414,
+      "endFrame": 422,
+      "highlight": false
+    },
+    {
+      "text": "Street.",
+      "startFrame": 423,
+      "endFrame": 431,
+      "highlight": false
+    },
+    {
+      "text": "Even",
+      "startFrame": 434,
+      "endFrame": 441,
+      "highlight": false
+    },
+    {
+      "text": "the",
+      "startFrame": 442,
+      "endFrame": 450,
+      "highlight": false
+    },
+    {
+      "text": "baker",
+      "startFrame": 451,
+      "endFrame": 459,
+      "highlight": false
+    },
+    {
+      "text": "shoots",
+      "startFrame": 460,
+      "endFrame": 468,
+      "highlight": false
+    },
+    {
+      "text": "blazing",
+      "startFrame": 469,
+      "endFrame": 476,
+      "highlight": false
+    },
+    {
+      "text": "fireballs",
+      "startFrame": 477,
+      "endFrame": 485,
+      "highlight": false
+    },
+    {
+      "text": "straight",
+      "startFrame": 486,
+      "endFrame": 494,
+      "highlight": false
+    },
+    {
+      "text": "from",
+      "startFrame": 495,
+      "endFrame": 503,
+      "highlight": false
+    },
+    {
+      "text": "his",
+      "startFrame": 504,
+      "endFrame": 511,
+      "highlight": false
+    },
+    {
+      "text": "hands",
+      "startFrame": 512,
+      "endFrame": 520,
+      "highlight": false
+    },
+    {
+      "text": "to",
+      "startFrame": 521,
+      "endFrame": 529,
+      "highlight": false
+    },
+    {
+      "text": "toast",
+      "startFrame": 530,
+      "endFrame": 538,
+      "highlight": false
+    },
+    {
+      "text": "bread.",
+      "startFrame": 539,
+      "endFrame": 547,
+      "highlight": false
+    },
+    {
+      "text": "And",
+      "startFrame": 550,
+      "endFrame": 558,
+      "highlight": false
+    },
+    {
+      "text": "then",
+      "startFrame": 559,
+      "endFrame": 567,
+      "highlight": false
+    },
+    {
+      "text": "there",
+      "startFrame": 568,
+      "endFrame": 576,
+      "highlight": false
+    },
+    {
+      "text": "is",
+      "startFrame": 577,
+      "endFrame": 585,
+      "highlight": false
+    },
+    {
+      "text": "me\u2014my",
+      "startFrame": 586,
+      "endFrame": 594,
+      "highlight": false
+    },
+    {
+      "text": "superpower",
+      "startFrame": 595,
+      "endFrame": 603,
+      "highlight": false
+    },
+    {
+      "text": "is",
+      "startFrame": 604,
+      "endFrame": 612,
+      "highlight": false
+    },
+    {
+      "text": "bending",
+      "startFrame": 613,
+      "endFrame": 621,
+      "highlight": false
+    },
+    {
+      "text": "ONE",
+      "startFrame": 622,
+      "endFrame": 630,
+      "highlight": true
+    },
+    {
+      "text": "tiny",
+      "startFrame": 631,
+      "endFrame": 639,
+      "highlight": false
+    },
+    {
+      "text": "metal",
+      "startFrame": 640,
+      "endFrame": 648,
+      "highlight": false
+    },
+    {
+      "text": "spoon.",
+      "startFrame": 649,
+      "endFrame": 657,
+      "highlight": false
+    },
+    {
+      "text": "BRO!",
+      "startFrame": 660,
+      "endFrame": 668,
+      "highlight": true
+    },
+    {
+      "text": "A",
+      "startFrame": 669,
+      "endFrame": 677,
+      "highlight": false
+    },
+    {
+      "text": "spoon?!",
+      "startFrame": 678,
+      "endFrame": 686,
+      "highlight": false
+    },
+    {
+      "text": "You",
+      "startFrame": 687,
+      "endFrame": 696,
+      "highlight": false
+    },
+    {
+      "text": "are",
+      "startFrame": 697,
+      "endFrame": 705,
+      "highlight": false
+    },
+    {
+      "text": "getting",
+      "startFrame": 706,
+      "endFrame": 714,
+      "highlight": false
+    },
+    {
+      "text": "banished",
+      "startFrame": 715,
+      "endFrame": 723,
+      "highlight": false
+    },
+    {
+      "text": "to",
+      "startFrame": 724,
+      "endFrame": 733,
+      "highlight": false
+    },
+    {
+      "text": "the",
+      "startFrame": 734,
+      "endFrame": 742,
+      "highlight": false
+    },
+    {
+      "text": "Scrub",
+      "startFrame": 743,
+      "endFrame": 751,
+      "highlight": false
+    },
+    {
+      "text": "Zone!",
+      "startFrame": 752,
+      "endFrame": 761,
+      "highlight": false
+    },
+    {
+      "text": "Hey,",
+      "startFrame": 764,
+      "endFrame": 772,
+      "highlight": false
+    },
+    {
+      "text": "at",
+      "startFrame": 773,
+      "endFrame": 781,
+      "highlight": false
+    },
+    {
+      "text": "least",
+      "startFrame": 782,
+      "endFrame": 790,
+      "highlight": false
+    },
+    {
+      "text": "I",
+      "startFrame": 791,
+      "endFrame": 799,
+      "highlight": false
+    },
+    {
+      "text": "never",
+      "startFrame": 800,
+      "endFrame": 808,
+      "highlight": false
+    },
+    {
+      "text": "accidentally",
+      "startFrame": 809,
+      "endFrame": 817,
+      "highlight": false
+    },
+    {
+      "text": "set",
+      "startFrame": 818,
+      "endFrame": 826,
+      "highlight": false
+    },
+    {
+      "text": "my",
+      "startFrame": 827,
+      "endFrame": 835,
+      "highlight": false
+    },
+    {
+      "text": "own",
+      "startFrame": 836,
+      "endFrame": 844,
+      "highlight": false
+    },
+    {
+      "text": "kitchen",
+      "startFrame": 845,
+      "endFrame": 853,
+      "highlight": false
+    },
+    {
+      "text": "on",
+      "startFrame": 854,
+      "endFrame": 862,
+      "highlight": false
+    },
+    {
+      "text": "fire!",
+      "startFrame": 863,
+      "endFrame": 871,
+      "highlight": false
+    },
+    {
+      "text": "Suddenly,",
+      "startFrame": 874,
+      "endFrame": 881,
+      "highlight": false
+    },
+    {
+      "text": "the",
+      "startFrame": 882,
+      "endFrame": 890,
+      "highlight": false
+    },
+    {
+      "text": "ground",
+      "startFrame": 891,
+      "endFrame": 899,
+      "highlight": false
+    },
+    {
+      "text": "shook",
+      "startFrame": 900,
+      "endFrame": 908,
+      "highlight": false
+    },
+    {
+      "text": "as",
+      "startFrame": 909,
+      "endFrame": 916,
+      "highlight": false
+    },
+    {
+      "text": "a",
+      "startFrame": 917,
+      "endFrame": 925,
+      "highlight": false
+    },
+    {
+      "text": "giant",
+      "startFrame": 926,
+      "endFrame": 934,
+      "highlight": false
+    },
+    {
+      "text": "rogue",
+      "startFrame": 935,
+      "endFrame": 943,
+      "highlight": false
+    },
+    {
+      "text": "robot",
+      "startFrame": 944,
+      "endFrame": 951,
+      "highlight": false
+    },
+    {
+      "text": "crashed",
+      "startFrame": 952,
+      "endFrame": 960,
+      "highlight": false
+    },
+    {
+      "text": "into",
+      "startFrame": 961,
+      "endFrame": 969,
+      "highlight": false
+    },
+    {
+      "text": "City",
+      "startFrame": 970,
+      "endFrame": 978,
+      "highlight": false
+    },
+    {
+      "text": "Hall!",
+      "startFrame": 979,
+      "endFrame": 987,
+      "highlight": false
+    },
+    {
+      "text": "HELP!",
+      "startFrame": 990,
+      "endFrame": 998,
+      "highlight": true
+    },
+    {
+      "text": "Its",
+      "startFrame": 999,
+      "endFrame": 1008,
+      "highlight": false
+    },
+    {
+      "text": "titanium",
+      "startFrame": 1009,
+      "endFrame": 1017,
+      "highlight": false
+    },
+    {
+      "text": "armor",
+      "startFrame": 1018,
+      "endFrame": 1027,
+      "highlight": false
+    },
+    {
+      "text": "is",
+      "startFrame": 1028,
+      "endFrame": 1037,
+      "highlight": false
+    },
+    {
+      "text": "blocking",
+      "startFrame": 1038,
+      "endFrame": 1046,
+      "highlight": false
+    },
+    {
+      "text": "every",
+      "startFrame": 1047,
+      "endFrame": 1056,
+      "highlight": false
+    },
+    {
+      "text": "laser",
+      "startFrame": 1057,
+      "endFrame": 1065,
+      "highlight": false
+    },
+    {
+      "text": "and",
+      "startFrame": 1066,
+      "endFrame": 1075,
+      "highlight": false
+    },
+    {
+      "text": "punch!",
+      "startFrame": 1076,
+      "endFrame": 1085,
+      "highlight": false
+    },
+    {
+      "text": "Leo",
+      "startFrame": 1088,
+      "endFrame": 1094,
+      "highlight": false
+    },
+    {
+      "text": "and",
+      "startFrame": 1095,
+      "endFrame": 1102,
+      "highlight": false
+    },
+    {
+      "text": "Maya",
+      "startFrame": 1103,
+      "endFrame": 1110,
+      "highlight": false
+    },
+    {
+      "text": "bounced",
+      "startFrame": 1111,
+      "endFrame": 1117,
+      "highlight": false
+    },
+    {
+      "text": "right",
+      "startFrame": 1118,
+      "endFrame": 1125,
+      "highlight": false
+    },
+    {
+      "text": "off\u2014then",
+      "startFrame": 1126,
+      "endFrame": 1133,
+      "highlight": false
+    },
+    {
+      "text": "I",
+      "startFrame": 1134,
+      "endFrame": 1140,
+      "highlight": false
+    },
+    {
+      "text": "realized",
+      "startFrame": 1141,
+      "endFrame": 1148,
+      "highlight": false
+    },
+    {
+      "text": "that",
+      "startFrame": 1149,
+      "endFrame": 1156,
+      "highlight": false
+    },
+    {
+      "text": "giant",
+      "startFrame": 1157,
+      "endFrame": 1163,
+      "highlight": false
+    },
+    {
+      "text": "robot",
+      "startFrame": 1164,
+      "endFrame": 1171,
+      "highlight": false
+    },
+    {
+      "text": "was",
+      "startFrame": 1172,
+      "endFrame": 1179,
+      "highlight": false
+    },
+    {
+      "text": "made",
+      "startFrame": 1180,
+      "endFrame": 1186,
+      "highlight": false
+    },
+    {
+      "text": "of",
+      "startFrame": 1187,
+      "endFrame": 1194,
+      "highlight": false
+    },
+    {
+      "text": "METAL!",
+      "startFrame": 1195,
+      "endFrame": 1202,
+      "highlight": true
+    },
+    {
+      "text": "Wait",
+      "startFrame": 1205,
+      "endFrame": 1213,
+      "highlight": false
+    },
+    {
+      "text": "a",
+      "startFrame": 1214,
+      "endFrame": 1222,
+      "highlight": false
+    },
+    {
+      "text": "second...",
+      "startFrame": 1223,
+      "endFrame": 1231,
+      "highlight": false
+    },
+    {
+      "text": "my",
+      "startFrame": 1232,
+      "endFrame": 1240,
+      "highlight": false
+    },
+    {
+      "text": "power",
+      "startFrame": 1241,
+      "endFrame": 1249,
+      "highlight": false
+    },
+    {
+      "text": "is",
+      "startFrame": 1250,
+      "endFrame": 1258,
+      "highlight": false
+    },
+    {
+      "text": "NOT",
+      "startFrame": 1259,
+      "endFrame": 1267,
+      "highlight": true
+    },
+    {
+      "text": "spoons.",
+      "startFrame": 1268,
+      "endFrame": 1276,
+      "highlight": false
+    },
+    {
+      "text": "It",
+      "startFrame": 1277,
+      "endFrame": 1285,
+      "highlight": false
+    },
+    {
+      "text": "is",
+      "startFrame": 1286,
+      "endFrame": 1294,
+      "highlight": false
+    },
+    {
+      "text": "ALL",
+      "startFrame": 1295,
+      "endFrame": 1303,
+      "highlight": true
+    },
+    {
+      "text": "METAL!",
+      "startFrame": 1304,
+      "endFrame": 1312,
+      "highlight": true
+    },
+    {
+      "text": "I",
+      "startFrame": 1315,
+      "endFrame": 1322,
+      "highlight": false
+    },
+    {
+      "text": "raised",
+      "startFrame": 1323,
+      "endFrame": 1330,
+      "highlight": false
+    },
+    {
+      "text": "one",
+      "startFrame": 1331,
+      "endFrame": 1338,
+      "highlight": false
+    },
+    {
+      "text": "hand",
+      "startFrame": 1339,
+      "endFrame": 1346,
+      "highlight": false
+    },
+    {
+      "text": "and",
+      "startFrame": 1347,
+      "endFrame": 1355,
+      "highlight": false
+    },
+    {
+      "text": "twisted",
+      "startFrame": 1356,
+      "endFrame": 1363,
+      "highlight": false
+    },
+    {
+      "text": "that",
+      "startFrame": 1364,
+      "endFrame": 1371,
+      "highlight": false
+    },
+    {
+      "text": "giant",
+      "startFrame": 1372,
+      "endFrame": 1379,
+      "highlight": false
+    },
+    {
+      "text": "robot",
+      "startFrame": 1380,
+      "endFrame": 1387,
+      "highlight": false
+    },
+    {
+      "text": "into",
+      "startFrame": 1388,
+      "endFrame": 1396,
+      "highlight": false
+    },
+    {
+      "text": "a",
+      "startFrame": 1397,
+      "endFrame": 1404,
+      "highlight": false
+    },
+    {
+      "text": "shiny",
+      "startFrame": 1405,
+      "endFrame": 1412,
+      "highlight": false
+    },
+    {
+      "text": "metal",
+      "startFrame": 1413,
+      "endFrame": 1420,
+      "highlight": false
+    },
+    {
+      "text": "pretzel!",
+      "startFrame": 1421,
+      "endFrame": 1429,
+      "highlight": false
+    },
+    {
+      "text": "Now",
+      "startFrame": 1432,
+      "endFrame": 1439,
+      "highlight": false
+    },
+    {
+      "text": "the",
+      "startFrame": 1440,
+      "endFrame": 1448,
+      "highlight": false
+    },
+    {
+      "text": "Mayor",
+      "startFrame": 1449,
+      "endFrame": 1457,
+      "highlight": false
+    },
+    {
+      "text": "begs",
+      "startFrame": 1458,
+      "endFrame": 1466,
+      "highlight": false
+    },
+    {
+      "text": "ME",
+      "startFrame": 1467,
+      "endFrame": 1474,
+      "highlight": true
+    },
+    {
+      "text": "to",
+      "startFrame": 1475,
+      "endFrame": 1483,
+      "highlight": false
+    },
+    {
+      "text": "open",
+      "startFrame": 1484,
+      "endFrame": 1492,
+      "highlight": false
+    },
+    {
+      "text": "his",
+      "startFrame": 1493,
+      "endFrame": 1501,
+      "highlight": false
+    },
+    {
+      "text": "stubborn",
+      "startFrame": 1502,
+      "endFrame": 1509,
+      "highlight": false
+    },
+    {
+      "text": "pickle",
+      "startFrame": 1510,
+      "endFrame": 1518,
+      "highlight": false
+    },
+    {
+      "text": "jars",
+      "startFrame": 1519,
+      "endFrame": 1527,
+      "highlight": false
+    },
+    {
+      "text": "every",
+      "startFrame": 1528,
+      "endFrame": 1536,
+      "highlight": false
+    },
+    {
+      "text": "morning.",
+      "startFrame": 1537,
+      "endFrame": 1545,
+      "highlight": false
+    }
+  ]
+}
