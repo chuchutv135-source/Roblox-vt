@@ -9,7 +9,6 @@ import {
 import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import cuesData from '../data/midnight-radio-cues.json';
-import {RblxEnvMap} from '../materials/robloxMaterials';
 import {RobloxTown, type TownMood} from '../scene/RobloxTown';
 import {KitchenCellarRoom} from '../locations/KitchenCellarRoom';
 import {RobloxSeedCharacter} from '../components/RobloxSeedCharacter';

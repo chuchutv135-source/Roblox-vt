@@ -1,5 +1,5 @@
 import React from 'react';
-import {NoiseMaterial, RealTextureMaterial} from '../materials/robloxMaterials';
+import {RealTextureMaterial} from '../materials/robloxMaterials';
 import {VintageRadioProp} from '../components/MidnightRadioProps';
 
 export const KitchenCellarRoom: React.FC<{

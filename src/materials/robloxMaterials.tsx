@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import {useLoader} from '@react-three/fiber';
 import {TextureLoader} from 'three';
 import {RGBELoader} from 'three/addons/loaders/RGBELoader.js';
+import {staticFile} from 'remotion';
 
 export type SurfaceKind =
   | 'grass'
@@ -336,7 +337,6 @@ type RealSurface =
   | 'snow'
   | 'sand';
 
-const REAL_TEX_BASE = '/assets/textures/real';
 
 /** Returns [diffuseUrl, normalUrl | null] for a RealSurface */
 function realTexPaths(surface: RealSurface): [string, string | null] {
@@ -346,8 +346,8 @@ function realTexPaths(surface: RealSurface): [string, string | null] {
   ];
   const hasNormal = normalSurfaces.includes(surface);
   return [
-    `${REAL_TEX_BASE}/${surface}.jpg`,
-    hasNormal ? `${REAL_TEX_BASE}/${surface}_n.jpg` : null,
+    staticFile(`assets/textures/real/${surface}.jpg`),
+    hasNormal ? staticFile(`assets/textures/real/${surface}_n.jpg`) : null,
   ];
 }
 
@@ -413,7 +413,7 @@ const RealTextureMaterialInner: React.FC<RealTextureMaterialProps> = ({
 export const RealTextureMaterial: React.FC<RealTextureMaterialProps> = (props) => {
   const fallback = <NoiseMaterial kind={props.surface as unknown as SurfaceKind} color={props.color} repeat={props.repeat} />;
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={fallback}>
       <RealTextureMaterialInner {...props} />
     </Suspense>
   );
@@ -425,7 +425,7 @@ export const RealTextureMaterial: React.FC<RealTextureMaterialProps> = (props) =
 // ─────────────────────────────────────────────────────────────────────────────
 
 const RblxEnvMapInner: React.FC<{intensity?: number}> = ({intensity = 0.9}) => {
-  const hdr = useLoader(RGBELoader, '/assets/skyboxes/day.hdr');
+  const hdr = useLoader(RGBELoader, staticFile('assets/skyboxes/day.hdr'));
   useMemo(() => {
     hdr.mapping = THREE.EquirectangularReflectionMapping;
   }, [hdr]);
