@@ -1,5 +1,5 @@
 import React from 'react';
-import {NoiseMaterial, RealTextureMaterial, RblxEnvMap} from '../materials/robloxMaterials';
+import {NoiseMaterial, RealTextureMaterial} from '../materials/robloxMaterials';
 import {VintageRadioProp} from '../components/MidnightRadioProps';
 
 export const KitchenCellarRoom: React.FC<{
@@ -10,7 +10,6 @@ export const KitchenCellarRoom: React.FC<{
   if (mode === 'cellar') {
     return (
       <group>
-        <RblxEnvMap intensity={sunrise ? 0.7 : 0.25} />
         <ambientLight intensity={sunrise ? 0.95 : 0.35} color={sunrise ? '#fde68a' : '#94a3b8'} />
         <directionalLight
           position={[4, 9, 6]}
@@ -67,7 +66,6 @@ export const KitchenCellarRoom: React.FC<{
 
   return (
     <group>
-      <RblxEnvMap intensity={0.6} />
       <ambientLight intensity={0.42} color="#93c5fd" />
       <directionalLight position={[3, 8, 5]} intensity={0.85} color="#fde68a" castShadow />
 

@@ -138,7 +138,6 @@ export const MidnightRadioShort: React.FC = () => {
     <AbsoluteFill style={{backgroundColor: '#000'}}>
       <Audio src={staticFile('audio/midnight-radio.wav')} />
       <ThreeCanvas width={width} height={height} shadows="percentage">
-<RblxEnvMap intensity={0.8} />
         <CameraController pos={cam.pos} lookAt={cam.lookAt} fov={cam.fov} />
 
         {isTown && <RobloxTown mood={townMood} hideSigns={true} showLawBillboard={false} />}
