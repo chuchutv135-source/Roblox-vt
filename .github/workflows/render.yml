@@ -24,10 +24,10 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install Chromium
+      - name: Install system dependencies
         run: |
           sudo apt-get update -y
-          sudo apt-get install -y chromium-browser
+          sudo apt-get install -y xvfb libgbm1 libasound2
 
       - name: Install Python TTS dependencies
         run: |
@@ -54,12 +54,19 @@ jobs:
       - name: Create output directory
         run: mkdir -p out
 
+      - name: Find Chrome executable
+        run: |
+          which google-chrome-stable || which google-chrome || which chromium-browser
+          google-chrome-stable --version || google-chrome --version || true
+
       - name: Render SuperpowerTownShort MP4
         run: |
-          npx remotion render src/index.ts SuperpowerTownShort out/superpower-town.mp4 \
-            --browser-executable=$(which chromium-browser) \
-            --gl=swiftshader \
-            --concurrency=2
+          CHROME=$(which google-chrome-stable 2>/dev/null || which google-chrome 2>/dev/null || which chromium-browser 2>/dev/null)
+          xvfb-run --server-args="-screen 0 1920x1080x24" \
+            npx remotion render src/index.ts SuperpowerTownShort out/superpower-town.mp4 \
+            --browser-executable="$CHROME" \
+            --gl=angle \
+            --concurrency=1
 
       - name: Upload MP4 artifact
         uses: actions/upload-artifact@v4
