@@ -98,16 +98,16 @@ export const SuperpowerTownShort: React.FC = () => {
       break;
     case 3: // World 2: Maya super-speed + lightning trail
       cam = {
-        pos: [lerp(-3.5, 3.5, t), 3.6, 3.2],
-        lookAt: [lerp(-4.5, 4.5, t), 2.8, -5.8],
-        fov: 48,
+        pos: [lerp(-3.5, 3.5, t), 4.2, 3.2],
+        lookAt: [lerp(-4.5, 4.5, t), 3.6, -5.8],
+        fov: 50,
       };
       break;
     case 4: // World 3: Baker shoots fireballs
       cam = {
-        pos: [lerp(2.4, 1.2, t), 3.7, lerp(1.8, 0.8, t)],
-        lookAt: [1.3, 2.8, -6.5],
-        fov: 46,
+        pos: [lerp(2.4, 1.2, t), 4.2, lerp(1.8, 0.8, t)],
+        lookAt: [1.3, 3.6, -6.5],
+        fov: 48,
       };
       break;
     case 5: // Stakes 1: Me bending ONE tiny metal spoon

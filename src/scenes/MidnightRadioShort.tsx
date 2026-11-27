@@ -70,7 +70,7 @@ export const MidnightRadioShort: React.FC = () => {
   const isTown = !isKitchen && !isCellar;
   const townMood: TownMood = shotIdx >= 14 ? 'day' : 'night';
 
-  let cam: ShotCamera = {pos: [0, 4.2, 5.5], lookAt: [0, 2.8, -6.5], fov: 46};
+  let cam: ShotCamera = {pos: [0, 6.0, 8.0], lookAt: [0, 3.5, -6.5], fov: 50};
 
   switch (shotIdx) {
     case 0: // Town at midnight — wide establishing shot, characters visible head-to-toe
