@@ -73,63 +73,63 @@ export const MidnightRadioShort: React.FC = () => {
   let cam: ShotCamera = {pos: [0, 4.2, 5.5], lookAt: [0, 2.8, -6.5], fov: 46};
 
   switch (shotIdx) {
-    case 0: // Town at midnight + glowing radio + Eli & Leo
-      cam = {pos: [lerp(-1.2, 1.0, t), 3.6, lerp(6.5, 4.8, t)], lookAt: [0, 2.2, -6.4], fov: 52};
+    case 0: // Town at midnight — wide establishing shot, characters visible head-to-toe
+      cam = {pos: [lerp(-2.0, 2.0, t), 5.5, lerp(9.0, 7.0, t)], lookAt: [0, 3.0, -6.4], fov: 55};
       break;
-    case 1: // Kitchen table at 11:59 (wide enough for Eli, Leo, and radio)
-      cam = {pos: [lerp(-1.0, 1.0, t), 3.5, lerp(1.0, -0.2, t)], lookAt: [0, 2.1, -6.8], fov: 52};
+    case 1: // Kitchen table — wide, both Eli & Leo visible from head to table
+      cam = {pos: [lerp(-1.5, 1.5, t), 5.0, lerp(5.0, 3.5, t)], lookAt: [0, 3.5, -7.5], fov: 55};
       break;
-    case 2: // Closer on Eli & Leo at kitchen table
-      cam = {pos: [lerp(0.6, -0.6, t), 3.2, lerp(0.2, -0.8, t)], lookAt: [0, 2.3, -7.1], fov: 48};
+    case 2: // Kitchen table — medium shot, faces + upper body
+      cam = {pos: [lerp(1.0, -1.0, t), 4.5, lerp(3.5, 2.5, t)], lookAt: [0, 4.0, -7.5], fov: 50};
       break;
-    case 3: // Mr. Hale smashed radio (centered on Mr. Hale + smashed pieces)
-      cam = {pos: [lerp(-0.8, 0.6, t), 3.2, lerp(2.8, 1.4, t)], lookAt: [0, 2.1, -6.0], fov: 50};
+    case 3: // Mr. Hale — smashed radio on floor, Hale standing behind
+      cam = {pos: [lerp(-1.5, 1.0, t), 5.0, lerp(5.0, 3.5, t)], lookAt: [0, 3.5, -6.0], fov: 54};
       break;
-    case 4: // Leo leaving porch light on for Mom
-      cam = {pos: [lerp(1.0, -0.2, t), 3.4, lerp(2.6, 1.2, t)], lookAt: [0, 2.4, -6.2], fov: 52};
+    case 4: // Porch — Leo waving, porch light glowing
+      cam = {pos: [lerp(2.0, -0.5, t), 5.0, lerp(5.5, 4.0, t)], lookAt: [0, 3.5, -6.2], fov: 54};
       break;
-    case 5: // Empty town night street (sweeping wide shot)
-      cam = {pos: [lerp(-3.5, 3.5, t), 6.2, lerp(8.5, 6.0, t)], lookAt: [0, 2.5, -10.0], fov: 56};
+    case 5: // Empty town night street — wide cinematic sweep
+      cam = {pos: [lerp(-4.0, 4.0, t), 7.0, lerp(10.0, 7.5, t)], lookAt: [0, 3.0, -10.0], fov: 58};
       break;
-    case 6: // Eli & Leo close-up (soft beeping, forehead scars)
-      cam = {pos: [lerp(-0.3, 0.3, t), 3.4, lerp(1.0, 0.0, t)], lookAt: [0, 2.9, -6.0], fov: 48};
+    case 6: // Eli & Leo close-up — faces + forehead scars visible
+      cam = {pos: [lerp(-0.5, 0.5, t), 5.0, lerp(4.5, 3.5, t)], lookAt: [0, 4.5, -6.0], fov: 46};
       break;
-    case 7: // Active speaker: Radio crackles names
-      cam = {pos: [lerp(0.4, -0.3, t), 2.6, lerp(-3.2, -4.0, t)], lookAt: [0, 2.0, -6.4], fov: 42};
+    case 7: // Radio close-up — vintage radio on table, glowing dials
+      cam = {pos: [lerp(0.3, -0.3, t), 3.8, lerp(-2.5, -3.0, t)], lookAt: [0, 2.8, -6.4], fov: 42};
       break;
-    case 8: // Tying rope from Leo's wrist to Eli's wrist in cellar
-      cam = {pos: [lerp(-0.9, 0.9, t), 3.2, lerp(1.8, 0.6, t)], lookAt: [0, 2.2, -6.1], fov: 50};
+    case 8: // Cellar — both brothers with rope around wrists
+      cam = {pos: [lerp(-1.5, 1.5, t), 5.5, lerp(5.5, 4.0, t)], lookAt: [0, 3.5, -6.2], fov: 54};
       break;
     case 9: // Cellar door + heavy shelf barricading it
-      cam = {pos: [lerp(1.5, 2.8, t), 3.4, lerp(-1.5, -3.0, t)], lookAt: [4.2, 2.5, -9.8], fov: 50};
+      cam = {pos: [lerp(1.0, 2.5, t), 5.0, lerp(0.5, -1.5, t)], lookAt: [4.2, 3.0, -9.8], fov: 52};
       break;
-    case 10: // 2am-3am: Leo fading in cellar (centered on both brothers)
-      cam = {pos: [lerp(-0.4, 0.4, t), 3.1, lerp(1.2, 0.2, t)], lookAt: [0.3, 2.3, -6.2], fov: 50};
+    case 10: // Cellar — 2am-3am, Leo fading, both brothers huddled
+      cam = {pos: [lerp(-1.0, 1.0, t), 5.0, lerp(5.0, 3.5, t)], lookAt: [0.3, 3.5, -6.2], fov: 54};
       break;
-    case 11: // Active speaker: Leo smiling ("Eli, I can hear Mom")
-      cam = {pos: [lerp(1.0, 1.4, t), 3.0, lerp(0.0, -0.8, t)], lookAt: [1.4, 2.6, -6.2], fov: 44};
+    case 11: // Leo smiling — medium shot on Leo's face
+      cam = {pos: [lerp(0.5, 0.0, t), 5.0, lerp(3.0, 2.0, t)], lookAt: [1.5, 4.5, -6.2], fov: 44};
       break;
-    case 12: // Active speaker: Eli begging ("Stay with me!")
-      cam = {pos: [lerp(-1.0, -1.4, t), 3.0, lerp(0.0, -0.8, t)], lookAt: [-1.4, 2.6, -6.2], fov: 44};
+    case 12: // Eli begging — medium shot on Eli's face
+      cam = {pos: [lerp(-0.5, 0.0, t), 5.0, lerp(3.0, 2.0, t)], lookAt: [-1.5, 4.5, -6.2], fov: 44};
       break;
-    case 13: // Sunrise: Eli holding nothing, knotted rope on floor (full upper body + floor)
-      cam = {pos: [lerp(0.6, -0.6, t), 3.0, lerp(2.2, 1.0, t)], lookAt: [-0.5, 2.0, -6.1], fov: 52};
+    case 13: // Sunrise — Eli alone, knotted rope dropped on floor
+      cam = {pos: [lerp(1.0, -0.5, t), 5.0, lerp(5.0, 3.5, t)], lookAt: [-0.5, 3.0, -6.1], fov: 54};
       break;
-    case 14: // Above the sky: bright golden daylight, Leo calling Eli
-      cam = {pos: [lerp(-0.8, 0.8, t), 3.6, lerp(1.8, 0.4, t)], lookAt: [0, 2.8, -6.2], fov: 48};
+    case 14: // Golden daylight — Leo calling from above
+      cam = {pos: [lerp(-1.0, 1.0, t), 5.5, lerp(5.5, 4.0, t)], lookAt: [0, 4.0, -6.2], fov: 50};
       break;
-    case 15: // Realization: sunny town, hospital truth (wide street + Eli)
-      cam = {pos: [lerp(3.0, -3.0, t), 5.6, lerp(8.0, 5.5, t)], lookAt: [0, 2.8, -8.5], fov: 54};
+    case 15: // Sunny town realization — Eli shocked in street
+      cam = {pos: [lerp(3.0, -3.0, t), 7.0, lerp(10.0, 7.5, t)], lookAt: [0, 3.5, -8.5], fov: 56};
       break;
-    case 16: // Next midnight: Eli alone at kitchen table
-      cam = {pos: [lerp(-0.8, 0.4, t), 3.3, lerp(0.8, -0.2, t)], lookAt: [-0.7, 2.2, -6.6], fov: 50};
+    case 16: // Next midnight — Eli alone at kitchen table
+      cam = {pos: [lerp(-1.0, 0.5, t), 5.0, lerp(5.0, 3.5, t)], lookAt: [-0.5, 3.5, -7.5], fov: 54};
       break;
-    case 17: // Active speaker: Radio reads "Eli Carter."
-      cam = {pos: [lerp(0.2, -0.2, t), 2.5, lerp(-3.4, -4.2, t)], lookAt: [0, 2.0, -6.4], fov: 42};
+    case 17: // Radio reads "Eli Carter" — close on glowing radio
+      cam = {pos: [lerp(0.3, -0.3, t), 3.8, lerp(-2.5, -3.0, t)], lookAt: [0, 2.8, -6.4], fov: 42};
       break;
-    case 18: // Eli unties rope and lets go
+    case 18: // Eli unties rope — slow pull back
     default:
-      cam = {pos: [lerp(-0.6, 0.4, t), 3.2, lerp(0.6, -0.4, t)], lookAt: [-0.7, 2.2, -6.6], fov: 50};
+      cam = {pos: [lerp(-0.5, -1.5, t), lerp(5.0, 6.0, t), lerp(3.5, 5.5, t)], lookAt: [-0.5, 3.5, -7.5], fov: 52};
       break;
   }
 
