@@ -1,0 +1,22 @@
+{
+  "durationInFrames": 1920,
+  "fps": 30,
+  "beatTimings": [
+    {"id": "hook_1",   "scene": "hook",   "text": "In this town, your eye color determines your superpower.", "startFrame": 0, "endFrame": 119},
+    {"id": "hook_2",   "scene": "hook",   "text": "Red eyes control fire. Blue eyes control ice. Green eyes control nature.", "startFrame": 120, "endFrame": 239},
+    {"id": "world_1",  "scene": "world",  "text": "Purple eyes move anything with their mind. Gold eyes can freeze time.", "startFrame": 240, "endFrame": 359},
+    {"id": "world_2",  "scene": "world",  "text": "My name is Eli. I was born with grey eyes. No color. No power.", "startFrame": 360, "endFrame": 479},
+    {"id": "world_3",  "scene": "world",  "text": "Everyone called me Blank. The only kid in town with nothing.", "startFrame": 480, "endFrame": 599},
+    {"id": "stakes_1", "scene": "stakes", "text": "Maya lit up the whole street with one spark from her red eyes.", "startFrame": 600, "endFrame": 719},
+    {"id": "stakes_2", "scene": "stakes", "text": "Kai froze the town fountain solid. Everyone cheered. I just watched.", "startFrame": 720, "endFrame": 839},
+    {"id": "stakes_3", "scene": "stakes", "text": "Zara grew giant vines out of nowhere. My hands stayed completely empty.", "startFrame": 840, "endFrame": 959},
+    {"id": "climax_1", "scene": "climax", "text": "Then on my sixteenth birthday, something burned behind my grey eyes.", "startFrame": 960, "endFrame": 1079},
+    {"id": "climax_2", "scene": "climax", "text": "They started glowing. Not grey anymore. Every color at once.", "startFrame": 1080, "endFrame": 1199},
+    {"id": "climax_3", "scene": "climax", "text": "I raised my hand, and fire roared into the sky.", "startFrame": 1200, "endFrame": 1319},
+    {"id": "twist_1",  "scene": "twist",  "text": "Ice burst from my left hand. Vines tore right through the pavement.", "startFrame": 1320, "endFrame": 1439},
+    {"id": "twist_2",  "scene": "twist",  "text": "Time froze around me. Rocks floated in midair. Everyone went silent.", "startFrame": 1440, "endFrame": 1559},
+    {"id": "twist_3",  "scene": "twist",  "text": "Rainbow eyes. The rarest in history. Every color. Every power.", "startFrame": 1560, "endFrame": 1679},
+    {"id": "finale_1", "scene": "finale", "text": "Nobody ever called me Blank again.", "startFrame": 1680, "endFrame": 1799},
+    {"id": "finale_2", "scene": "finale", "text": "Everyone gets one color. I got the whole rainbow.", "startFrame": 1800, "endFrame": 1919}
+  ]
+}

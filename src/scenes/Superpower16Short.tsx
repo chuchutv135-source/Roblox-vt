@@ -354,7 +354,7 @@ export const Superpower16Short: React.FC = () => {
   const t = Math.max(0, Math.min(1, (frame - beat.startFrame) / beatSpan));
 
   // Mini-cut system: cut every CUT_FRAMES
-  const localFrame = frame - beat.startFrame;
+  const localFrame = Math.max(0, frame - beat.startFrame);
   const miniCut = Math.floor(localFrame / CUT_FRAMES);
   const framesInCut = localFrame % CUT_FRAMES;
   // Ease-out within mini-cut for smooth push-in feel
@@ -363,8 +363,9 @@ export const Superpower16Short: React.FC = () => {
   const poseAlpha = Math.min(1, framesInCut / BLEND_FRAMES);
 
   const miniShots = getMiniShots(shotIdx);
-  const curMsIdx = miniCut % miniShots.length;
-  const prevMsIdx = (miniCut - 1 + miniShots.length) % miniShots.length;
+  const nShots = miniShots.length;
+  const curMsIdx = ((miniCut % nShots) + nShots) % nShots;
+  const prevMsIdx = ((miniCut - 1) % nShots + nShots) % nShots;
   const curMs = miniShots[curMsIdx];
   const prevMs = miniShots[prevMsIdx];
 

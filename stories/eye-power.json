@@ -1,0 +1,22 @@
+{
+  "title": "Eye Color Power Town",
+  "fps": 30,
+  "beats": [
+    {"id": "hook_1",   "text": "In this town, your eye color determines your superpower."},
+    {"id": "hook_2",   "text": "Red eyes control fire. Blue eyes control ice. Green eyes control nature."},
+    {"id": "world_1",  "text": "Purple eyes move anything with their mind. Gold eyes can freeze time."},
+    {"id": "world_2",  "text": "My name is Eli. I was born with grey eyes. No color. No power."},
+    {"id": "world_3",  "text": "Everyone called me Blank. The only kid in town with nothing."},
+    {"id": "stakes_1", "text": "Maya lit up the whole street with one spark from her red eyes."},
+    {"id": "stakes_2", "text": "Kai froze the town fountain solid. Everyone cheered. I just watched."},
+    {"id": "stakes_3", "text": "Zara grew giant vines out of nowhere. My hands stayed completely empty."},
+    {"id": "climax_1", "text": "Then on my sixteenth birthday, something burned behind my grey eyes."},
+    {"id": "climax_2", "text": "They started glowing. Not grey anymore. Every color at once."},
+    {"id": "climax_3", "text": "I raised my right hand, and fire roared into the sky."},
+    {"id": "twist_1",  "text": "Ice burst from my left hand. Vines tore right through the pavement."},
+    {"id": "twist_2",  "text": "Time froze around me. Rocks floated in midair. Everyone went silent."},
+    {"id": "twist_3",  "text": "Rainbow eyes. The rarest in history. Every color. Every power."},
+    {"id": "finale_1", "text": "Nobody ever called me Blank again."},
+    {"id": "finale_2", "text": "Everyone gets one color. I got the whole rainbow."}
+  ]
+}
