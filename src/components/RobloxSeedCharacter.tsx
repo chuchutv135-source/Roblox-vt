@@ -18,7 +18,7 @@ import {
   type HairId,
   type OutfitId,
 } from '../assets/catalog';
-import {evaluatePose, type PoseName} from '../animation/poses';
+import {blendPoses, evaluatePose, type PoseName} from '../animation/poses';
 
 const gltfLoader = new GLTFLoader();
 const texLoader = new THREE.TextureLoader();
@@ -73,6 +73,10 @@ export interface RobloxSeedCharacterProps {
   hairOffset?: [number, number, number];
   /** Optional cool 3D black sunglasses mounted directly over FaceMount */
   wearingShades?: boolean;
+  /** For smooth mini-cut transitions: the pose to blend FROM (0=fromPose, 1=pose) */
+  blendFromPose?: PoseName;
+  /** 0–1 alpha: 0 = fully blendFromPose, 1 = fully pose */
+  blendAlpha?: number;
 }
 
 export const RobloxSeedCharacter: React.FC<RobloxSeedCharacterProps> = ({
@@ -88,6 +92,8 @@ export const RobloxSeedCharacter: React.FC<RobloxSeedCharacterProps> = ({
   scale = 1,
   hairOffset = [0, 0.05, 0],
   wearingShades = false,
+  blendFromPose,
+  blendAlpha = 1,
 }) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -238,7 +244,12 @@ export const RobloxSeedCharacter: React.FC<RobloxSeedCharacterProps> = ({
   // Apply deterministic pose synchronously AND force R3F WebGL render (ThreeCanvas uses frameloop="never")
   useLayoutEffect(() => {
     if (!joints) return;
-    const p = evaluatePose(pose, frame, fps, phaseOffset);
+    // Blend between previous pose and new pose for smooth mini-cut transitions
+    const target = evaluatePose(pose, frame, fps, phaseOffset);
+    const p =
+      blendFromPose && blendAlpha < 0.999
+        ? blendPoses(evaluatePose(blendFromPose, frame, fps, phaseOffset), target, blendAlpha)
+        : target;
     if (joints.torso) {
       joints.torso.position.set(
         p.torsoPosOffset[0],
@@ -270,7 +281,7 @@ export const RobloxSeedCharacter: React.FC<RobloxSeedCharacterProps> = ({
       pendingHandleRef.current = null;
       continueRender(h);
     }
-  }, [joints, loaded, assetKey, pose, frame, fps, phaseOffset, gl, scene, camera]);
+  }, [joints, loaded, assetKey, pose, blendFromPose, blendAlpha, frame, fps, phaseOffset, gl, scene, camera]);
 
   if (!loaded) {
     return null;

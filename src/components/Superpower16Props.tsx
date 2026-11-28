@@ -155,3 +155,71 @@ export const AbsorptionRing: React.FC<AbsorptionRingProps> = ({
     </mesh>
   );
 };
+
+interface PowerBadgeProps {
+  position: [number, number, number];
+  color?: string;
+  active?: boolean;
+}
+
+export const PowerBadge: React.FC<PowerBadgeProps> = ({
+  position,
+  color = '#38bdf8',
+  active = true,
+}) => {
+  const frame = useCurrentFrame();
+  const bob = Math.sin(frame * 0.14) * 0.12;
+  const spin = frame * 0.04;
+  return (
+    <group position={[position[0], position[1] + bob, position[2]]}>
+      <mesh rotation={[0, spin, 0]}>
+        <octahedronGeometry args={[0.34, 0]} />
+        <meshStandardMaterial
+          color={active ? color : '#475569'}
+          emissive={active ? color : '#1e293b'}
+          emissiveIntensity={active ? 1.6 : 0.2}
+          roughness={0.2}
+          metalness={0.5}
+        />
+      </mesh>
+      <mesh rotation={[Math.PI / 2, 0, spin]}>
+        <torusGeometry args={[0.48, 0.04, 8, 24]} />
+        <meshStandardMaterial
+          color={active ? color : '#64748b'}
+          emissive={active ? color : '#000000'}
+          emissiveIntensity={active ? 1.2 : 0}
+        />
+      </mesh>
+    </group>
+  );
+};
+
+interface MidnightClockPropProps {
+  position: [number, number, number];
+  isMidnight: boolean;
+}
+
+export const MidnightClockProp: React.FC<MidnightClockPropProps> = ({
+  position,
+  isMidnight,
+}) => {
+  const frame = useCurrentFrame();
+  const pulse = isMidnight ? 1 + Math.sin(frame * 0.35) * 0.06 : 1;
+  const faceColor = isMidnight ? '#ef4444' : '#38bdf8';
+  return (
+    <group position={position} scale={[pulse, pulse, pulse]}>
+      <mesh castShadow>
+        <boxGeometry args={[2.2, 1.1, 0.7]} />
+        <meshStandardMaterial color="#1e293b" roughness={0.4} metalness={0.5} />
+      </mesh>
+      <mesh position={[0, 0, 0.37]}>
+        <planeGeometry args={[1.9, 0.8]} />
+        <meshStandardMaterial
+          color={faceColor}
+          emissive={faceColor}
+          emissiveIntensity={isMidnight ? 2.0 : 1.0}
+        />
+      </mesh>
+    </group>
+  );
+};
