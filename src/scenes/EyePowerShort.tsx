@@ -25,17 +25,10 @@ import {
   TimeRingHalo,
   VineGrowth,
 } from '../components/EyePowerProps';
-import type {PoseName} from '../animation/poses';
-import type {FaceId} from '../assets/catalog';
 
 export const EYE_POWER_DURATION = cuesData.durationInFrames;
 const CAPTIONS = ((cuesData as {captions?: CaptionCue[]}).captions ?? []) as CaptionCue[];
 const BEATS = cuesData.beatTimings;
-
-// Switch camera angle every CUT_FRAMES (0.5 s at 30 fps)
-const CUT_FRAMES = 15;
-// Blend pose over first BLEND_FRAMES of each mini-cut
-const BLEND_FRAMES = 10;
 
 interface ShotCamera {
   pos: [number, number, number];
@@ -58,7 +51,8 @@ const CameraController: React.FC<ShotCamera> = ({pos, lookAt, fov}) => {
 };
 
 function lerp(a: number, b: number, t: number): number {
-  return a + (b - a) * Math.max(0, Math.min(1, t));
+  const c = Math.max(0, Math.min(1, t));
+  return a + (b - a) * c;
 }
 
 function getBeatIndex(frame: number): number {
@@ -66,193 +60,6 @@ function getBeatIndex(frame: number): number {
     if (frame <= BEATS[i].endFrame) return i;
   }
   return BEATS.length - 1;
-}
-
-type H = readonly [number, number, number];
-const W = (dx = 0, dz = 0): ShotCamera => ({pos: [dx, 5.2, 5.5 + dz], lookAt: [0, 3.5, -7], fov: 54});
-const MW = (dx = 0): ShotCamera => ({pos: [dx, 4.6, 2.5], lookAt: [0, 3.8, -6.5], fov: 48});
-const CU = (h: H, d = 2.8, fov = 36): ShotCamera => ({pos: [h[0], h[1], h[2] + d], lookAt: [h[0], h[1], h[2]], fov});
-const ECU = (h: H): ShotCamera => ({pos: [h[0], h[1], h[2] + 1.6], lookAt: [h[0], h[1], h[2]], fov: 26});
-const L = (dx = 0): ShotCamera => ({pos: [dx, 1.5, 1.5], lookAt: [0, 4.5, -6.2], fov: 44});
-const BH = (): ShotCamera => ({pos: [0, 4.6, -9.5], lookAt: [0, 4.0, 2.0], fov: 46});
-const OTS = (fx: number, tx: number, tz: number): ShotCamera => ({pos: [fx, 3.8, -4.0], lookAt: [tx, 4.2, tz], fov: 44});
-
-// Character head positions in town
-const ELI: H = [0, 4.4, -6.2];
-const MAYA: H = [-3.6, 4.4, -6.5];
-const KAI: H = [3.6, 4.4, -6.5];
-const ZARA: H = [-2.2, 4.4, -8.2];
-const VALE: H = [2.4, 4.4, -8.2];
-
-interface MSD {
-  cam: ShotCamera;
-  ep: PoseName;
-  ef: FaceId;
-}
-const ms = (c: ShotCamera, ep: PoseName, ef: FaceId): MSD => ({cam: c, ep, ef});
-
-function getMiniShots(shotIdx: number): MSD[] {
-  switch (shotIdx) {
-    // HOOK 1: eye color determines superpower
-    case 0:
-      return [
-        ms(W(), 'idle', 'woah'),
-        ms(CU(MAYA), 'point', 'smug'),
-        ms(CU(KAI), 'point', 'yeah'),
-        ms(CU(ZARA), 'wave', 'happy'),
-        ms(MW(-1.5), 'idle', 'woah'),
-        ms(ECU(ELI), 'idle', 'confused'),
-      ];
-    // HOOK 2: red fire, blue ice, green nature
-    case 1:
-      return [
-        ms(CU(MAYA), 'point', 'smug'),
-        ms({pos: [-3.6, 3.2, -3.5], lookAt: [-3.6, 2.2, -5.8], fov: 32}, 'idle', 'woah'),
-        ms(CU(KAI), 'point', 'yeah'),
-        ms({pos: [3.6, 2.8, -3.5], lookAt: [3.6, 1.8, -5.8], fov: 32}, 'idle', 'woah'),
-        ms(CU(ZARA), 'wave', 'bigSmile'),
-        ms(W(1.5), 'idle', 'woah'),
-      ];
-    // WORLD 1: purple telekinesis, gold time
-    case 2:
-      return [
-        ms(MW(), 'idle', 'woah'),
-        ms(CU(ZARA), 'point', 'smug'),
-        ms({pos: [-1.4, 4.3, -3.2], lookAt: [-1.4, 4.0, -5.8], fov: 28}, 'idle', 'woah'),
-        ms(CU(VALE), 'point', 'smug'),
-        ms(L(1.0), 'idle', 'woah'),
-        ms(W(-1.5), 'idle', 'confused'),
-      ];
-    // WORLD 2: Eli born with grey eyes
-    case 3:
-      return [
-        ms(ECU(ELI), 'idle', 'tired'),
-        ms(CU(ELI), 'idle', 'scared'),
-        ms(MW(), 'idle', 'tired'),
-        ms(BH(), 'idle', 'confused'),
-        ms(ECU(ELI), 'idle', 'tired'),
-        ms(L(), 'idle', 'tired'),
-      ];
-    // WORLD 3: called Blank, nothing
-    case 4:
-      return [
-        ms(W(), 'idle', 'tired'),
-        ms(OTS(-2.0, 0, -6.2), 'idle', 'scared'),
-        ms(CU(MAYA), 'talk', 'laugh'),
-        ms(CU(KAI), 'talk', 'smug'),
-        ms(ECU(ELI), 'idle', 'tired'),
-        ms(MW(1.5), 'idle', 'scared'),
-      ];
-    // STAKES 1: Maya fire burst
-    case 5:
-      return [
-        ms(CU(MAYA), 'point', 'smug'),
-        ms({pos: [-2.0, 3.0, -3.5], lookAt: [-2.0, 2.0, -6.0], fov: 34}, 'shocked', 'scared'),
-        ms(ECU(ELI), 'shocked', 'scared'),
-        ms(MW(-1.0), 'idle', 'scared'),
-        ms(L(-1.5), 'idle', 'woah'),
-        ms(CU(MAYA), 'talk', 'bigSmile'),
-      ];
-    // STAKES 2: Kai ice spires
-    case 6:
-      return [
-        ms(CU(KAI), 'point', 'yeah'),
-        ms({pos: [2.2, 2.8, -3.5], lookAt: [2.2, 1.8, -6.0], fov: 34}, 'idle', 'woah'),
-        ms(W(1.0), 'idle', 'tired'),
-        ms(ECU(ELI), 'idle', 'tired'),
-        ms(OTS(2.0, 0, -6.2), 'idle', 'scared'),
-        ms(MW(), 'idle', 'tired'),
-      ];
-    // STAKES 3: Zara vines
-    case 7:
-      return [
-        ms(CU(ZARA), 'point', 'bigSmile'),
-        ms({pos: [-1.5, 2.6, -4.5], lookAt: [-1.5, 1.8, -7.5], fov: 36}, 'idle', 'tired'),
-        ms(ECU(ELI), 'idle', 'scared'),
-        ms(BH(), 'idle', 'tired'),
-        ms(L(), 'idle', 'confused'),
-        ms(W(-1.0), 'idle', 'tired'),
-      ];
-    // CLIMAX 1: 16th birthday, eyes burn
-    case 8:
-      return [
-        ms(ECU(ELI), 'shocked', 'shocked'),
-        ms(CU(ELI), 'shocked', 'ohMy'),
-        ms(L(), 'shocked', 'shocked'),
-        ms(ECU(ELI), 'shocked', 'ohMy'),
-        ms(MW(), 'shocked', 'shocked'),
-      ];
-    // CLIMAX 2: glowing every color at once
-    case 9:
-      return [
-        ms(ECU(ELI), 'point', 'woah'),
-        ms(L(-1.0), 'point', 'woah'),
-        ms(CU(MAYA), 'shocked', 'shocked'),
-        ms(CU(KAI), 'shocked', 'ohMy'),
-        ms(ECU(ELI), 'point', 'smug'),
-        ms(MW(), 'point', 'woah'),
-      ];
-    // CLIMAX 3: fire roars from right hand
-    case 10:
-      return [
-        ms(MW(), 'point', 'yeah'),
-        ms({pos: [1.5, 3.2, -3.2], lookAt: [1.5, 2.4, -5.8], fov: 32}, 'point', 'yeah'),
-        ms(ECU(ELI), 'point', 'smug'),
-        ms(CU(MAYA), 'shocked', 'shocked'),
-        ms(L(), 'point', 'yeah'),
-        ms(W(), 'point', 'smug'),
-      ];
-    // TWIST 1: ice + vines burst
-    case 11:
-      return [
-        ms(W(), 'point', 'yeah'),
-        ms({pos: [-1.8, 2.8, -3.5], lookAt: [-1.8, 1.8, -6.0], fov: 34}, 'point', 'smug'),
-        ms(CU(KAI), 'shocked', 'shocked'),
-        ms(CU(ZARA), 'shocked', 'ohMy'),
-        ms(ECU(ELI), 'point', 'smug'),
-        ms(L(1.5), 'point', 'yeah'),
-      ];
-    // TWIST 2: time freezes + rocks float
-    case 12:
-      return [
-        ms(W(-1.0), 'point', 'smug'),
-        ms(ECU(ELI), 'idle', 'smug'),
-        ms(CU(VALE), 'shocked', 'shocked'),
-        ms(BH(), 'point', 'smug'),
-        ms(L(-1.0), 'point', 'smug'),
-        ms(MW(1.5), 'idle', 'smug'),
-      ];
-    // TWIST 3: Rainbow eyes - rarest in history
-    case 13:
-      return [
-        ms(ECU(ELI), 'idle', 'smug'),
-        ms(MW(), 'point', 'smug'),
-        ms(CU(MAYA), 'shocked', 'ohMy'),
-        ms(CU(KAI), 'shocked', 'shocked'),
-        ms(L(), 'point', 'smug'),
-        ms(W(2.0), 'point', 'smug'),
-      ];
-    // FINALE 1: Nobody called me Blank again
-    case 14:
-      return [
-        ms(ECU(ELI), 'idle', 'smug'),
-        ms(MW(), 'wave', 'bigSmile'),
-        ms(L(-1.0), 'idle', 'smug'),
-        ms(BH(), 'idle', 'smug'),
-        ms(ECU(ELI), 'idle', 'bigSmile'),
-      ];
-    // FINALE 2: Everyone gets one color. I got the whole rainbow.
-    case 15:
-    default:
-      return [
-        ms(W(), 'point', 'smug'),
-        ms(ECU(ELI), 'idle', 'smug'),
-        ms(CU(MAYA), 'idle', 'woah'),
-        ms(CU(KAI), 'idle', 'ohMy'),
-        ms(L(-1.5), 'point', 'smug'),
-        ms(W(2.0), 'wave', 'bigSmile'),
-      ];
-  }
 }
 
 export const EyePowerShort: React.FC = () => {
@@ -264,63 +71,93 @@ export const EyePowerShort: React.FC = () => {
   const beatSpan = Math.max(1, beat.endFrame - beat.startFrame);
   const t = Math.max(0, Math.min(1, (frame - beat.startFrame) / beatSpan));
 
-  // Mini-cut system: cut every CUT_FRAMES, clamped >= 0 for TTS lead-in frames
-  const localFrame = Math.max(0, frame - beat.startFrame);
-  const miniCut = Math.floor(localFrame / CUT_FRAMES);
-  const framesInCut = localFrame % CUT_FRAMES;
-  const mt = 1 - (1 - framesInCut / CUT_FRAMES) ** 2;
-  const poseAlpha = Math.min(1, framesInCut / BLEND_FRAMES);
-
-  const miniShots = getMiniShots(shotIdx);
-  const nShots = miniShots.length;
-  const curMsIdx = ((miniCut % nShots) + nShots) % nShots;
-  const prevMsIdx = ((miniCut - 1) % nShots + nShots) % nShots;
-  const curMs = miniShots[curMsIdx];
-  const prevMs = miniShots[prevMsIdx];
-
-  const camPos = curMs.cam.pos;
-  const animCam: ShotCamera = {
-    pos: [
-      camPos[0] + (curMs.cam.fov > 48 ? Math.sin(miniCut * 1.1) * 0.25 * mt : 0),
-      camPos[1],
-      camPos[2] - (curMs.cam.fov < 32 ? 0.3 * mt : curMs.cam.fov < 44 ? 0.15 * mt : 0),
-    ],
-    lookAt: curMs.cam.lookAt,
-    fov: curMs.cam.fov - (curMs.cam.fov < 32 ? 1.0 * mt : 0),
-  };
-
   const townMood: TownMood =
     shotIdx >= 8 && shotIdx <= 9 ? 'night' :
     shotIdx >= 10 && shotIdx <= 13 ? 'alert' : 'day';
 
   const eliIsRainbow = shotIdx >= 9;
 
+  // ── Camera per beat (gentle lerp, pulled back for more surroundings) ────
+  let cam: ShotCamera;
+  switch (shotIdx) {
+    case 0: // Hook 1: Wide town establishing — eye color = power
+      cam = {pos: [lerp(-1.5, 1.5, t), 5.2, lerp(8.0, 6.5, t)], lookAt: [0, 3.5, -7.2], fov: 52};
+      break;
+    case 1: // Hook 2: Red fire, blue ice, green nature
+      cam = {pos: [lerp(1.2, -1.0, t), 4.8, lerp(5.5, 4.0, t)], lookAt: [0, 3.8, -6.5], fov: 50};
+      break;
+    case 2: // World 1: Purple TK, gold time
+      cam = {pos: [lerp(-1.6, 0.8, t), 4.6, lerp(4.5, 3.0, t)], lookAt: [0, 3.9, -6.5], fov: 48};
+      break;
+    case 3: // World 2: Eli born with grey eyes
+      cam = {pos: [lerp(0.6, -0.5, t), 4.5, lerp(1.0, -0.5, t)], lookAt: [0, 4.4, -6.2], fov: 44};
+      break;
+    case 4: // World 3: Called "Blank"
+      cam = {pos: [lerp(-1.5, 1.5, t), 5.0, lerp(7.5, 5.8, t)], lookAt: [0, 3.5, -7.0], fov: 52};
+      break;
+    case 5: // Stakes 1: Maya fire burst
+      cam = {pos: [lerp(-2.5, -1.0, t), 4.6, lerp(4.0, 2.5, t)], lookAt: [-2.0, 3.6, -6.2], fov: 48};
+      break;
+    case 6: // Stakes 2: Kai ice fountain
+      cam = {pos: [lerp(1.0, 2.5, t), 4.6, lerp(4.0, 2.5, t)], lookAt: [2.0, 3.6, -6.2], fov: 48};
+      break;
+    case 7: // Stakes 3: Zara grows vines
+      cam = {pos: [lerp(-1.5, 0.5, t), 4.6, lerp(4.5, 3.0, t)], lookAt: [-1.0, 3.6, -7.0], fov: 48};
+      break;
+    case 8: // Climax 1: 16th birthday, eyes burn
+      cam = {pos: [lerp(-1.2, 0.8, t), 4.5, lerp(4.5, 2.5, t)], lookAt: [0, 4.1, -6.2], fov: 48};
+      break;
+    case 9: // Climax 2: Glowing every color — close on Eli
+      cam = {pos: [lerp(0.6, -0.5, t), 4.5, lerp(0.5, -0.8, t)], lookAt: [0, 4.4, -6.2], fov: 44};
+      break;
+    case 10: // Climax 3: Fire from right hand
+      cam = {pos: [lerp(-1.0, 1.0, t), 4.6, lerp(4.0, 2.5, t)], lookAt: [0, 3.8, -6.2], fov: 48};
+      break;
+    case 11: // Twist 1: Ice + vines burst
+      cam = {pos: [lerp(1.5, -1.5, t), 4.7, lerp(5.0, 3.5, t)], lookAt: [0, 3.8, -6.5], fov: 50};
+      break;
+    case 12: // Twist 2: Time freezes, rocks float
+      cam = {pos: [lerp(-1.8, 0.5, t), 4.7, lerp(4.5, 2.5, t)], lookAt: [0, 3.8, -6.2], fov: 50};
+      break;
+    case 13: // Twist 3: Rainbow eyes revealed
+      cam = {pos: [lerp(0.6, -0.5, t), 4.4, lerp(0.0, -1.2, t)], lookAt: [0, 4.4, -6.2], fov: 44};
+      break;
+    case 14: // Finale 1: Nobody called me Blank again
+      cam = {pos: [lerp(-0.5, 0.5, t), 4.4, lerp(0.5, -0.5, t)], lookAt: [0, 4.4, -6.0], fov: 44};
+      break;
+    case 15: // Finale 2: Wide hero shot — rainbow
+    default:
+      cam = {pos: [lerp(0, -1.0, t), 5.0, lerp(7.5, 5.0, t)], lookAt: [0, 3.6, -6.5], fov: 52};
+      break;
+  }
+
   return (
     <AbsoluteFill style={{backgroundColor: '#000'}}>
       <Audio src={staticFile('audio/eye-power.wav')} />
 
-      <ThreeCanvas
-        width={width}
-        height={height}
-        shadows
-        dpr={1}
-        camera={{fov: 45, position: [0, 4.5, 4.0], near: 0.1, far: 150}}
-        gl={{antialias: true, preserveDrawingBuffer: true}}
-      >
-        <CameraController pos={animCam.pos} lookAt={animCam.lookAt} fov={animCam.fov} />
-        <RobloxTown mood={townMood} />
+      <ThreeCanvas width={width} height={height} shadows="percentage">
+        <CameraController pos={cam.pos} lookAt={cam.lookAt} fov={cam.fov} />
+        <RobloxTown mood={townMood} hideSigns={true} showLawBillboard={false} />
 
         {/* ── ELI (protagonist, center) ─────────────────── */}
         <RobloxSeedCharacter
           outfit="Casual_GreyHoodie"
           hair="Black_Messy_Anime"
-          face={curMs.ef}
+          face={
+            shotIdx <= 1 ? 'confused' :
+            shotIdx <= 2 ? 'woah' :
+            shotIdx <= 4 ? 'tired' :
+            shotIdx <= 7 ? 'scared' :
+            shotIdx === 8 ? 'shocked' :
+            shotIdx === 9 ? 'woah' :
+            shotIdx >= 10 ? 'smug' : 'confused'
+          }
           skinColor="#F2CCA8"
-          pose={curMs.ep}
-          blendFromPose={prevMs.ep}
-          blendAlpha={poseAlpha}
+          pose={
+            shotIdx === 8 ? 'shocked' :
+            shotIdx >= 10 ? 'point' : 'idle'
+          }
           position={[0, 0.2, -6.2]}
-          phaseOffset={0}
         />
         <EyeOrbBadge
           position={[0, 5.8, -6.2]}
@@ -329,7 +166,7 @@ export const EyePowerShort: React.FC = () => {
           active={eliIsRainbow}
         />
 
-        {/* ── TOWN CROWD (Maya=Red/Fire, Kai=Blue/Ice, Zara=Green/Nature, Vale=Gold/Time) */}
+        {/* ── MAYA (Red eyes / Fire) ────────────────────── */}
         <RobloxSeedCharacter
           outfit="School_Blazer_Girl"
           hair="Cute_Girl"
@@ -338,10 +175,10 @@ export const EyePowerShort: React.FC = () => {
           pose={shotIdx === 1 || shotIdx === 5 ? 'point' : shotIdx >= 9 ? 'shocked' : 'idle'}
           position={[-3.6, 0.2, -6.5]}
           rotation={[0, 0.4, 0]}
-          phaseOffset={0.5}
         />
         <EyeOrbBadge position={[-3.6, 5.8, -6.5]} color="#ef4444" />
 
+        {/* ── KAI (Blue eyes / Ice) ─────────────────────── */}
         <RobloxSeedCharacter
           outfit="Street_Hoodie_Green"
           hair="Blonde"
@@ -350,10 +187,10 @@ export const EyePowerShort: React.FC = () => {
           pose={shotIdx === 1 || shotIdx === 6 ? 'point' : shotIdx >= 9 ? 'shocked' : 'idle'}
           position={[3.6, 0.2, -6.5]}
           rotation={[0, -0.4, 0]}
-          phaseOffset={1.0}
         />
         <EyeOrbBadge position={[3.6, 5.8, -6.5]} color="#38bdf8" />
 
+        {/* ── ZARA (Green eyes / Nature) ────────────────── */}
         <RobloxSeedCharacter
           outfit="School_Cardigan"
           hair="Blonde_Bob"
@@ -362,10 +199,10 @@ export const EyePowerShort: React.FC = () => {
           pose={shotIdx === 2 || shotIdx === 7 ? 'point' : shotIdx >= 11 ? 'shocked' : 'idle'}
           position={[-2.2, 0.2, -8.2]}
           rotation={[0, 0.25, 0]}
-          phaseOffset={1.5}
         />
         <EyeOrbBadge position={[-2.2, 5.8, -8.2]} color="#22c55e" />
 
+        {/* ── VALE (Gold eyes / Time) ───────────────────── */}
         <RobloxSeedCharacter
           outfit="Businessman_Suit"
           hair="Bacon_Brown"
@@ -374,11 +211,10 @@ export const EyePowerShort: React.FC = () => {
           pose={shotIdx === 2 ? 'point' : shotIdx >= 12 ? 'shocked' : 'idle'}
           position={[2.4, 0.2, -8.2]}
           rotation={[0, -0.25, 0]}
-          phaseOffset={0.8}
         />
         <EyeOrbBadge position={[2.4, 5.8, -8.2]} color="#eab308" />
 
-        {/* ── BEAT-SPECIFIC POWER FX ────────────────────── */}
+        {/* ── POWER FX PER BEAT ─────────────────────────── */}
         {(shotIdx === 1 || shotIdx === 5) && (
           <FireBurst position={[-2.4, 0.4, -5.8]} scale={1.1} />
         )}
@@ -395,7 +231,7 @@ export const EyePowerShort: React.FC = () => {
           <VineGrowth position={[-1.5, 0.2, -7.2]} progress={t} />
         )}
         {shotIdx === 8 && (
-          <PowerAura position={[0, 2.9, -6.2]} color="#f8fafc" radius={lerp(1.2, 2.2, t)} />
+          <PowerAura position={[0, 2.8, -6.2]} color="#f8fafc" radius={lerp(1.2, 2.2, t)} />
         )}
         {shotIdx === 9 && (
           <>
