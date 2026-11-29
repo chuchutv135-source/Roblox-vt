@@ -1,0 +1,25 @@
+{
+  "title": "Truth Grow 2 Inches",
+  "mood": "energetic",
+  "voice": "am_adam",
+  "pitchSpeedFactor": 1.35,
+  "baseSpeed": 1.04,
+  "beats": [
+    {"id": "hook_1",   "scene": "hook",   "text": "In this world, every time you tell the truth, you grow two inches."},
+    {"id": "hook_2",   "scene": "hook",   "text": "Every lie shrinks you back down. Nobody dared to be honest."},
+    {"id": "world_1",  "scene": "world",  "text": "My friend Leo told his mom he broke her vase. Boom — two inches taller."},
+    {"id": "world_2",  "scene": "world",  "text": "My sister admitted she ate the last slice of cake. Now she hits the doorframe."},
+    {"id": "world_3",  "scene": "world",  "text": "Meanwhile, the mayor stayed five-foot-two. Everyone knew why."},
+    {"id": "stakes_1", "scene": "stakes", "text": "At school, our teacher asked who copied the homework. The whole room froze."},
+    {"id": "stakes_2", "scene": "stakes", "text": "Everyone lied and stayed short. So I stood up and told the truth."},
+    {"id": "stakes_3", "scene": "stakes", "text": "It was me. Boom — five-foot-eight. Wait... that felt amazing."},
+    {"id": "climax_1", "scene": "climax", "text": "So I kept going. Your haircut looks weird. Boom. Six feet."},
+    {"id": "climax_2", "scene": "climax", "text": "This cafeteria food tastes like cardboard. Boom. Seven feet."},
+    {"id": "climax_3", "scene": "climax", "text": "The mayor's speech is boring. Boom. Nine feet tall."},
+    {"id": "twist_1",  "scene": "twist",  "text": "The mayor panicked and yelled, I NEVER LIE!"},
+    {"id": "twist_2",  "scene": "twist",  "text": "He instantly shrank down to two feet tall in front of the whole town."},
+    {"id": "twist_3",  "scene": "twist",  "text": "Everyone pointed and laughed. I couldn't stop telling the truth."},
+    {"id": "finale_1", "scene": "finale", "text": "Now I'm twelve feet tall and still growing."},
+    {"id": "finale_2", "scene": "finale", "text": "Moral of the story? Never ask me how you look."}
+  ]
+}

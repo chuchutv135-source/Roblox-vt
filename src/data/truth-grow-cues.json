@@ -1,0 +1,22 @@
+{
+  "durationInFrames": 1920,
+  "fps": 30,
+  "beatTimings": [
+    {"id": "hook_1",   "scene": "hook",   "text": "In this world, every time you tell the truth, you grow two inches.", "startFrame": 0, "endFrame": 119},
+    {"id": "hook_2",   "scene": "hook",   "text": "Every lie shrinks you back down. Nobody dared to be honest.", "startFrame": 120, "endFrame": 239},
+    {"id": "world_1",  "scene": "world",  "text": "My friend Leo told his mom he broke her vase. Boom — two inches taller.", "startFrame": 240, "endFrame": 359},
+    {"id": "world_2",  "scene": "world",  "text": "My sister admitted she ate the last slice of cake. Now she hits the doorframe.", "startFrame": 360, "endFrame": 479},
+    {"id": "world_3",  "scene": "world",  "text": "Meanwhile, the mayor stayed five-foot-two. Everyone knew why.", "startFrame": 480, "endFrame": 599},
+    {"id": "stakes_1", "scene": "stakes", "text": "At school, our teacher asked who copied the homework. The whole room froze.", "startFrame": 600, "endFrame": 719},
+    {"id": "stakes_2", "scene": "stakes", "text": "Everyone lied and stayed short. So I stood up and told the truth.", "startFrame": 720, "endFrame": 839},
+    {"id": "stakes_3", "scene": "stakes", "text": "It was me. Boom — five-foot-eight. Wait... that felt amazing.", "startFrame": 840, "endFrame": 959},
+    {"id": "climax_1", "scene": "climax", "text": "So I kept going. Your haircut looks weird. Boom. Six feet.", "startFrame": 960, "endFrame": 1079},
+    {"id": "climax_2", "scene": "climax", "text": "This cafeteria food tastes like cardboard. Boom. Seven feet.", "startFrame": 1080, "endFrame": 1199},
+    {"id": "climax_3", "scene": "climax", "text": "The mayor's speech is boring. Boom. Nine feet tall.", "startFrame": 1200, "endFrame": 1319},
+    {"id": "twist_1",  "scene": "twist",  "text": "The mayor panicked and yelled, I NEVER LIE!", "startFrame": 1320, "endFrame": 1439},
+    {"id": "twist_2",  "scene": "twist",  "text": "He instantly shrank down to two feet tall in front of the whole town.", "startFrame": 1440, "endFrame": 1559},
+    {"id": "twist_3",  "scene": "twist",  "text": "Everyone pointed and laughed. I couldn't stop telling the truth.", "startFrame": 1560, "endFrame": 1679},
+    {"id": "finale_1", "scene": "finale", "text": "Now I'm twelve feet tall and still growing.", "startFrame": 1680, "endFrame": 1799},
+    {"id": "finale_2", "scene": "finale", "text": "Moral of the story? Never ask me how you look.", "startFrame": 1800, "endFrame": 1919}
+  ]
+}

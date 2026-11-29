@@ -1,8 +1,6 @@
 name: Render Eye Power Short
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 jobs:
