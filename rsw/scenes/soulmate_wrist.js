@@ -40,8 +40,8 @@ export default {
       else { hero.pose({ armR: [75, -15] }); d.closeUp(hero, { side: 22, tight: 0.9 }) }
     } else if (k === 1) {
       // Beat 2: "Everyone celebrates the second the letters show up."
-      d.show(hero, -1.8, 0, 10, 20, 'happy')
-      d.show(leo, 1.8, 0, 10, -20, 'happy')
+      d.show(hero, -2.8, 0, 10, 20, 'happy')
+      d.show(leo, 2.8, 0, 10, -20, 'happy')
       leo.pose({ armL: [140, 10], armR: [140, 10] })
       d.burst('confetti', 'celebrates', [0, 3.5, 10], { n: 24, size: 1.3 })
       d.shot('medium', hero, { side: 15 })
@@ -83,65 +83,64 @@ export default {
     } else if (k === 6) {
       // Beat 7: "At school, everyone was comparing wrists."
       place = [-300, 0, 0]
-      d.show(hero, -303, 0, 3, 20, 'nervous')
-      d.show(leo, -300, 0, 3, -10, 'happy')
-      d.show(maya, -297, 0, 3, -25, 'smile')
+      d.show(hero, -305, 0, 3.5, 20, 'nervous')
+      d.show(leo, -300, 0, 3.5, -10, 'happy')
+      d.show(maya, -295, 0, 3.5, -25, 'smile')
       leo.pose({ armR: [70, 0] }); maya.pose({ armL: [70, 0] })
       d.shot('wide', leo, { side: 20 })
     } else if (k === 7) {
       // Beat 8: "Leo had Emma. Maya had Liam."
       place = [-300, 0, 0]
       const c = d.cut('Maya')
-      d.show(leo, -301.5, 0, 3, 15, 'happy')
-      d.show(maya, -298.5, 0, 3, -15, 'smile')
+      d.show(leo, -303.5, 0, 3.5, 15, 'happy')
+      d.show(maya, -296.5, 0, 3.5, -15, 'smile')
       if (c === 0) d.closeUp(leo, { side: 15, tight: 0.95 })
       else d.closeUp(maya, { side: -15, tight: 0.95 })
     } else if (k === 8) {
       // Beat 9: "Then the teacher asked to see mine."
       place = [-300, 0, 0]
       const c = d.cut('mine')
-      d.show(teacher, -298.5, 0, 2, -40, 'stern')
-      d.show(hero, -301.5, 0, 3.2, 35, 'nervous')
-      d.talk(teacher)
-      if (c === 0) d.shot('medium', teacher, { side: 20 })
+      d.show(teacher, -297.5, 0, 2, -40, 'stern')
+      d.show(hero, -303, 0, 3.5, 35, 'nervous')
+      if (c === 0) { d.talk(teacher); d.shot('medium', teacher, { side: 20 }) }
       else d.closeUp(hero, { side: -15, tight: 0.95 })
     } else if (k === 9) {
       // Beat 10: "I showed my wrist, and the whole room went dead silent."
       place = [-300, 0, 0]
       const c = d.cut('silent')
-      d.show(hero, -301.5, 0, 3.2, 25, 'nervous')
+      d.show(hero, -305, 0, 3.5, 25, 'nervous')
       hero.pose({ armR: [85, -15] })
-      d.show(leo, -299, 0, 3.5, -20, 'shocked')
-      d.show(maya, -297, 0, 3.5, -30, 'shocked')
-      d.show(teacher, -298.5, 0, 1.5, -35, 'shocked')
+      d.show(leo, -300, 0, 4.2, -20, 'shocked')
+      d.show(maya, -295, 0, 3.8, -30, 'shocked')
+      d.show(teacher, -298, 0, -1.5, -35, 'shocked')
       if (c === 0) d.shot('medium', hero, { side: 30 })
       else d.shot('wide', leo, { side: 15 })
     } else if (k === 10) {
       // Beat 11: "Nobody had ever seen an error code before."
       place = [-300, 0, 0]
       const c = d.cut('before')
-      d.show(teacher, -298.5, 0, 2, -25, 'shocked')
-      d.show(hero, -301.5, 0, 3.2, 20, 'sad')
+      d.show(teacher, -297.5, 0, 2, -25, 'shocked')
+      d.show(hero, -303, 0, 3.5, 20, 'sad')
       if (c === 0) d.closeUp(teacher, { side: 10, tight: 0.95 })
       else d.closeUp(hero, { side: -10, tight: 0.95 })
     } else if (k === 11) {
       // Beat 12: "Then a new transfer student walked through the door."
       place = [-300, 0, 0]
-      d.walkTo(alex, [-304, 8], [-301, 4], 'smile', 2.4)
-      d.show(hero, -298.5, 0, 3.5, -35, 'shocked')
+      d.walk(alex, -305, 0, 5.5, 90, 'smile', 2.0)
+      d.show(hero, -296.5, 0, 3.5, -35, 'shocked')
       d.shot('low', alex, { side: 25 })
     } else if (k === 12) {
       // Beat 13: "He rolled up his sleeve, and his wrist said: REBOOTING."
       const c = d.cut('REBOOTING')
-      d.show(alex, 1.4, 0, 10, -25, 'smirk')
-      d.show(hero, -1.4, 0, 10, 25, 'sparkle')
+      d.show(alex, 2.8, 0, 10, -25, 'smirk')
+      d.show(hero, -2.8, 0, 10, 25, 'sparkle')
       alex.pose({ armR: [80, -10] })
       if (c === 0) d.closeUp(alex, { side: 18, tight: 0.95 })
       else d.insert('sign', 'HIS WRIST:\nREBOOTING...', { color: '#2b7de9' })
     } else {
       // Beat 14: "Turns out even fate needs a software update."
-      d.walkTo(hero, [-1.5, 13], [-1.5, 7], 'happy', 2.2)
-      d.walkTo(alex, [1.5, 13], [1.5, 7], 'happy', 2.2)
+      d.walkTo(hero, [-2.8, 13], [-2.8, 7], 'happy', 2.2)
+      d.walkTo(alex, [2.8, 13], [2.8, 7], 'happy', 2.2)
       d.talk(hero)
       d.shot('medium', hero, { side: 25 })
       S.tone = 'warm'
