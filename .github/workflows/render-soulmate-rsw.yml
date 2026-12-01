@@ -27,7 +27,7 @@ jobs:
       - name: Install system dependencies
         run: |
           sudo apt-get update -y
-          sudo apt-get install -y xvfb libgbm1 libasound2t64 ffmpeg
+          sudo apt-get install -y xvfb libgbm1 libasound2t64 ffmpeg libnss3 libnspr4 libatk1.0-0t64 libatk-bridge2.0-0t64 libcups2t64 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libpango-1.0-0 libcairo2
 
       - name: Install Python TTS dependencies
         run: |
@@ -51,7 +51,7 @@ jobs:
         working-directory: rsw
         run: |
           npm install
-          node setup.mjs
+          npx puppeteer browsers install chrome
 
       - name: Check RSW scene & places
         working-directory: rsw
