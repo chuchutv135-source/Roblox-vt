@@ -1,0 +1,122 @@
+{
+ "title": "In This Town You Have to Be Asleep Before 12",
+ "format": "vertical",
+ "fps": 30,
+ "captions": true,
+ "music": "audio/bg.mp3",
+ "musicVolume": 0.14,
+ "voice": {
+  "provider": "kokoro",
+  "id": "am_adam"
+ },
+ "keys": [
+  "midnight",
+  "required",
+  "11:59",
+  "bed",
+  "patrol",
+  "games",
+  "knocked",
+  "blanket",
+  "wait",
+  "cold",
+  "mayor",
+  "12:05",
+  "sleepwalking",
+  "eleven"
+ ],
+ "places": [
+  {
+   "name": "the town street",
+   "lines": [
+    "1-5",
+    "12-13"
+   ],
+   "build": "world:suburb"
+  },
+  {
+   "name": "the kid's bedroom",
+   "lines": [
+    "6-11",
+    14
+   ],
+   "build": "room:bedroom"
+  }
+ ],
+ "beats": [
+  {
+   "line": "In this town, you have to be asleep before midnight.",
+   "style": "town",
+   "scene": "sleep_town"
+  },
+  {
+   "line": "Not suggested. Not recommended. Required.",
+   "style": "town",
+   "scene": "sleep_town"
+  },
+  {
+   "line": "Every night at 11:59, the whole town shuts down.",
+   "style": "town",
+   "scene": "sleep_town"
+  },
+  {
+   "line": "Shops close. Streets empty. Everyone in bed.",
+   "style": "town",
+   "scene": "sleep_town"
+  },
+  {
+   "line": "Because if you're awake at midnight, they send the Sleep Patrol.",
+   "style": "town",
+   "scene": "sleep_town"
+  },
+  {
+   "line": "One night, I stayed up playing games. Big mistake.",
+   "style": "town",
+   "scene": "sleep_town"
+  },
+  {
+   "line": "11:58. 11:59.",
+   "style": "town",
+   "scene": "sleep_town"
+  },
+  {
+   "line": "Midnight. The door knocked.",
+   "style": "town",
+   "scene": "sleep_town"
+  },
+  {
+   "line": "I hid under my blanket. Rookie mistake.",
+   "style": "town",
+   "scene": "sleep_town"
+  },
+  {
+   "line": "The Sleep Patrol doesn't check under blankets. They just wait.",
+   "style": "town",
+   "scene": "sleep_town"
+  },
+  {
+   "line": "Three minutes later, I was out cold.",
+   "style": "town",
+   "scene": "sleep_town"
+  },
+  {
+   "line": "Then I heard the mayor got caught too. At 12:05.",
+   "style": "town",
+   "scene": "sleep_town"
+  },
+  {
+   "line": "He tried to claim he was sleepwalking. In a suit. With a briefcase.",
+   "style": "town",
+   "scene": "sleep_town"
+  },
+  {
+   "line": "Now everyone's in bed by eleven. Even me.",
+   "style": "town",
+   "scene": "sleep_town"
+  }
+ ],
+ "sound": {
+  "bed": "none",
+  "music": -14
+ }
+}

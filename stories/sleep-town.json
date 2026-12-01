@@ -1,0 +1,24 @@
+{
+  "title": "Sleep Before 12",
+  "mood": "quirky",
+  "voice": "am_adam",
+  "pitchSpeedFactor": 1.35,
+  "baseSpeed": 1.04,
+  "beats": [
+    {"id": "hook_1",   "scene": "hook",   "text": "In this town, you have to be asleep before midnight.", "sfx": "tick"},
+    {"id": "hook_2",   "scene": "hook",   "text": "Not suggested. Not recommended. Required.", "sfx": "gavel"},
+    {"id": "world_1",  "scene": "world",  "text": "Every night at eleven fifty-nine, the whole town shuts down.", "sfx": "tick"},
+    {"id": "world_2",  "scene": "world",  "text": "Shops close. Streets empty. Everyone in bed.", "sfx": "soft_drop"},
+    {"id": "world_3",  "scene": "world",  "text": "Because if you're still awake at midnight, they send the Sleep Patrol.", "sfx": "warn_beep"},
+    {"id": "stakes_1", "scene": "stakes", "text": "One night, I stayed up playing games. Big mistake.", "sfx": "pop"},
+    {"id": "stakes_2", "scene": "stakes", "text": "Eleven fifty-eight. Eleven fifty-nine.", "sfx": "tick"},
+    {"id": "stakes_3", "scene": "stakes", "text": "Midnight. The door knocked.", "sfx": "boom"},
+    {"id": "climax_1", "scene": "climax", "text": "I hid under my blanket. Rookie mistake.", "sfx": "soft_drop"},
+    {"id": "climax_2", "scene": "climax", "text": "The Sleep Patrol doesn't check under blankets. It just waits.", "sfx": "warn_beep"},
+    {"id": "climax_3", "scene": "climax", "text": "Three minutes later, I was out cold.", "sfx": "chime"},
+    {"id": "twist_1",  "scene": "twist",  "text": "Then I heard the mayor got caught too. At twelve oh five.", "sfx": "alarm"},
+    {"id": "twist_2",  "scene": "twist",  "text": "He tried to claim he was sleep-walking. In a suit. With a briefcase.", "sfx": "tick"},
+    {"id": "finale_1", "scene": "finale", "text": "Now everyone's in bed by eleven. Even me.", "sfx": "chime"},
+    {"id": "finale_2", "scene": "finale", "text": "Moral of the story? The Sleep Patrol always wins.", "sfx": "finale_swell"}
+  ]
+}
