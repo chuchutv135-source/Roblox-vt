@@ -1,5 +1,5 @@
 {
- "title": "In This Town You Have to Be Asleep Before 12",
+ "title": "In This World When You Turn 18 Your Soulmates Name Appears On Your Wrist",
  "format": "vertical",
  "fps": 30,
  "captions": true,
@@ -10,109 +10,113 @@
   "id": "am_adam"
  },
  "keys": [
-  "midnight",
-  "required",
-  "11:59",
-  "bed",
-  "patrol",
-  "games",
-  "knocked",
-  "blanket",
-  "wait",
-  "cold",
-  "mayor",
-  "12:05",
-  "sleepwalking",
-  "eleven"
+  "18",
+  "wrist",
+  "celebrates",
+  "Emma",
+  "404",
+  "school",
+  "teacher",
+  "silent",
+  "error",
+  "door",
+  "REBOOTING",
+  "update"
  ],
  "places": [
   {
-   "name": "the town street",
+   "name": "the city street",
    "lines": [
-    "1-5",
-    "12-13"
+    "1-3",
+    "13-14"
    ],
-   "build": "world:suburb"
+   "build": "world:city"
   },
   {
    "name": "the kid's bedroom",
    "lines": [
-    "6-11",
-    14
+    "4-6"
    ],
    "build": "room:bedroom"
+  },
+  {
+   "name": "the classroom",
+   "lines": [
+    "7-12"
+   ],
+   "build": "room:classroom"
   }
  ],
  "beats": [
   {
-   "line": "In this town, you have to be asleep before midnight.",
+   "line": "In this world, when you turn 18, your soulmate's name appears on your wrist.",
    "style": "town",
-   "scene": "sleep_town"
+   "scene": "soulmate_wrist"
   },
   {
-   "line": "Not suggested. Not recommended. Required.",
+   "line": "Everyone celebrates the second the letters show up.",
    "style": "town",
-   "scene": "sleep_town"
+   "scene": "soulmate_wrist"
   },
   {
-   "line": "Every night at 11:59, the whole town shuts down.",
+   "line": "My best friend Leo got Emma. Right at midnight.",
    "style": "town",
-   "scene": "sleep_town"
+   "scene": "soulmate_wrist"
   },
   {
-   "line": "Shops close. Streets empty. Everyone in bed.",
+   "line": "Last night, I finally turned 18.",
    "style": "town",
-   "scene": "sleep_town"
+   "scene": "soulmate_wrist"
   },
   {
-   "line": "Because if you're awake at midnight, they send the Sleep Patrol.",
+   "line": "I looked down at my wrist, waiting for a name.",
    "style": "town",
-   "scene": "sleep_town"
+   "scene": "soulmate_wrist"
   },
   {
-   "line": "One night, I stayed up playing games. Big mistake.",
+   "line": "Instead, it just said: ERROR 404.",
    "style": "town",
-   "scene": "sleep_town"
+   "scene": "soulmate_wrist"
   },
   {
-   "line": "11:58. 11:59.",
+   "line": "At school, everyone was comparing wrists.",
    "style": "town",
-   "scene": "sleep_town"
+   "scene": "soulmate_wrist"
   },
   {
-   "line": "Midnight. The door knocked.",
+   "line": "Leo had Emma. Maya had Liam.",
    "style": "town",
-   "scene": "sleep_town"
+   "scene": "soulmate_wrist"
   },
   {
-   "line": "I hid under my blanket. Rookie mistake.",
+   "line": "Then the teacher asked to see mine.",
    "style": "town",
-   "scene": "sleep_town"
+   "scene": "soulmate_wrist"
   },
   {
-   "line": "The Sleep Patrol doesn't check under blankets. They just wait.",
+   "line": "I showed my wrist, and the whole room went dead silent.",
    "style": "town",
-   "scene": "sleep_town"
+   "scene": "soulmate_wrist"
   },
   {
-   "line": "Three minutes later, I was out cold.",
+   "line": "Nobody had ever seen an error code before.",
    "style": "town",
-   "scene": "sleep_town"
+   "scene": "soulmate_wrist"
   },
   {
-   "line": "Then I heard the mayor got caught too. At 12:05.",
+   "line": "Then a new transfer student walked through the door.",
    "style": "town",
-   "scene": "sleep_town"
+   "scene": "soulmate_wrist"
   },
   {
-   "line": "He tried to claim he was sleepwalking. In a suit. With a briefcase.",
+   "line": "He rolled up his sleeve, and his wrist said: REBOOTING.",
    "style": "town",
-   "scene": "sleep_town"
+   "scene": "soulmate_wrist"
   },
   {
-   "line": "Now everyone's in bed by eleven. Even me.",
+   "line": "Turns out even fate needs a software update.",
    "style": "town",
-   "scene": "sleep_town"
+   "scene": "soulmate_wrist"
   }
  ],
  "sound": {
