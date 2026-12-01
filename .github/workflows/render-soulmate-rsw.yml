@@ -49,7 +49,9 @@ jobs:
 
       - name: Install RSW Node dependencies
         working-directory: rsw
-        run: npm install
+        run: |
+          npm install
+          node setup.mjs
 
       - name: Check RSW scene & places
         working-directory: rsw
