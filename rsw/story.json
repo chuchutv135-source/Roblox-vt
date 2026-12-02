@@ -1,126 +1,236 @@
 {
- "title": "In This World When You Turn 18 Your Soulmates Name Appears On Your Wrist",
+ "title": "The Stiff Man",
  "format": "vertical",
  "fps": 30,
- "captions": true,
+ "captions": false,
  "music": "audio/bg.mp3",
- "musicVolume": 0.14,
+ "musicVolume": 0.12,
  "voice": {
   "provider": "kokoro",
   "id": "am_adam"
  },
  "keys": [
-  "18",
-  "wrist",
-  "celebrates",
-  "Emma",
-  "404",
-  "school",
-  "teacher",
-  "silent",
-  "error",
-  "door",
-  "REBOOTING",
-  "update"
+  "under",
+  "midnight",
+  "Stiff",
+  "bend",
+  "carries",
+  "tall",
+  "dogs",
+  "12",
+  "feet",
+  "table",
+  "cereal",
+  "Grandpa",
+  "pizza",
+  "wedding",
+  "11",
+  "couch",
+  "snoring",
+  "ice",
+  "stairs",
+  "12",
+  "stilts",
+  "rug",
+  "sled",
+  "tablecloth",
+  "gray",
+  "Empty",
+  "foot",
+  "slipper",
+  "creaked",
+  "Step",
+  "won"
  ],
  "places": [
   {
-   "name": "the city street",
+   "name": "the town street",
    "lines": [
-    "1-3",
-    "13-14"
+    2,
+    8
    ],
-   "build": "world:city"
+   "build": "world:suburb"
   },
   {
-   "name": "the kid's bedroom",
+   "name": "the bedroom",
    "lines": [
-    "4-6"
+    1,
+    6,
+    7,
+    9,
+    13
    ],
    "build": "room:bedroom"
   },
   {
-   "name": "the classroom",
+   "name": "the living room",
    "lines": [
-    "7-12"
+    "3-5",
+    "10-12",
+    "14-31"
    ],
-   "build": "room:classroom"
+   "build": "room:living"
   }
  ],
  "beats": [
   {
-   "line": "In this world, when you turn 18, your soulmate's name appears on your wrist.",
+   "line": "In this town, everyone sleeps under their beds.",
    "style": "town",
-   "scene": "soulmate_wrist"
+   "scene": "stiff_man"
   },
   {
-   "line": "Everyone celebrates the second the letters show up.",
+   "line": "Every night at midnight, the Stiff Man opens every front door in town.",
    "style": "town",
-   "scene": "soulmate_wrist"
+   "scene": "stiff_man"
   },
   {
-   "line": "My best friend Leo got Emma. Right at midnight.",
+   "line": "He's as tall as the door, his arms hang down to his ankles, and his knees don't bend. Not even a little.",
    "style": "town",
-   "scene": "soulmate_wrist"
+   "scene": "stiff_man"
   },
   {
-   "line": "Last night, I finally turned 18.",
+   "line": "So he can never get down low enough to look under anything.",
    "style": "town",
-   "scene": "soulmate_wrist"
+   "scene": "stiff_man"
   },
   {
-   "line": "I looked down at my wrist, waiting for a name.",
+   "line": "But anyone he sees sleeping—on a bed, a couch, or the floor—he picks up and carries away.",
    "style": "town",
-   "scene": "soulmate_wrist"
+   "scene": "stiff_man"
   },
   {
-   "line": "Instead, it just said: ERROR 404.",
+   "line": "Beds here stand on tall legs, and the furniture store sells them by how much room is underneath.",
    "style": "town",
-   "scene": "soulmate_wrist"
+   "scene": "stiff_man"
   },
   {
-   "line": "At school, everyone was comparing wrists.",
+   "line": "Every bed in town is perfectly made, because nobody has ever slept in one. And the dogs sleep on top. He doesn't take dogs.",
    "style": "town",
-   "scene": "soulmate_wrist"
+   "scene": "stiff_man"
   },
   {
-   "line": "Leo had Emma. Maya had Liam.",
+   "line": "I'm 12, and I'm already taller than my dad.",
    "style": "town",
-   "scene": "soulmate_wrist"
+   "scene": "stiff_man"
   },
   {
-   "line": "Then the teacher asked to see mine.",
+   "line": "Last summer, I grew so fast that my feet stuck out from under my bed, and if the Stiff Man sees one foot, he pulls you out by it.",
    "style": "town",
-   "scene": "soulmate_wrist"
+   "scene": "stiff_man"
   },
   {
-   "line": "I showed my wrist, and the whole room went dead silent.",
+   "line": "So now I sleep under the dining table. It's the longest thing in our house.",
    "style": "town",
-   "scene": "soulmate_wrist"
+   "scene": "stiff_man"
   },
   {
-   "line": "Nobody had ever seen an error code before.",
+   "line": "Every morning, Mom sets the cereal bowls down right above my face.",
    "style": "town",
-   "scene": "soulmate_wrist"
+   "scene": "stiff_man"
   },
   {
-   "line": "Then a new transfer student walked through the door.",
+   "line": "Grandpa lives with us, and he can fall asleep anywhere: in his soup, at the bank, standing up.",
    "style": "town",
-   "scene": "soulmate_wrist"
+   "scene": "stiff_man"
   },
   {
-   "line": "He rolled up his sleeve, and his wrist said: REBOOTING.",
+   "line": "Every night at 11, Dad walks him upstairs and slides him under his bed, like a pizza into an oven.",
    "style": "town",
-   "scene": "soulmate_wrist"
+   "scene": "stiff_man"
   },
   {
-   "line": "Turns out even fate needs a software update.",
+   "line": "Until last Friday, when Mom and Dad went to a wedding in the city, and I was in charge.",
    "style": "town",
-   "scene": "soulmate_wrist"
+   "scene": "stiff_man"
+  },
+  {
+   "line": "Under the bed by 11, Dad said. Both of you.",
+   "style": "town",
+   "scene": "stiff_man"
+  },
+  {
+   "line": "At 10, Grandpa dropped onto the couch to watch the game. 5 minutes, he said.",
+   "style": "town",
+   "scene": "stiff_man"
+  },
+  {
+   "line": "By 10 past 10, he was snoring.",
+   "style": "town",
+   "scene": "stiff_man"
+  },
+  {
+   "line": "I shook his arm. I yelled in his ear. I dropped an ice cube down his shirt.",
+   "style": "town",
+   "scene": "stiff_man"
+  },
+  {
+   "line": "He just smiled and kept snoring, and there was no way I could carry him up the stairs.",
+   "style": "town",
+   "scene": "stiff_man"
+  },
+  {
+   "line": "Then the clock in the hall started to ring. 12.",
+   "style": "town",
+   "scene": "stiff_man"
+  },
+  {
+   "line": "The front door opened by itself. Step. Step. Slow, heavy steps, like someone walking on stilts.",
+   "style": "town",
+   "scene": "stiff_man"
+  },
+  {
+   "line": "I rolled Grandpa off the couch and onto the rug. He didn't even wake up.",
+   "style": "town",
+   "scene": "stiff_man"
+  },
+  {
+   "line": "I grabbed one corner of the rug and pulled him across the floor like a sled. Into the dining room. Under the table.",
+   "style": "town",
+   "scene": "stiff_man"
+  },
+  {
+   "line": "I dropped the tablecloth just as two long gray legs came through the doorway.",
+   "style": "town",
+   "scene": "stiff_man"
+  },
+  {
+   "line": "Below the tablecloth, I could see his feet. Gray, bare, and very still.",
+   "style": "town",
+   "scene": "stiff_man"
+  },
+  {
+   "line": "He checked the couch. Empty. He turned toward the table.",
+   "style": "town",
+   "scene": "stiff_man"
+  },
+  {
+   "line": "Grandpa's foot was sticking out from under the tablecloth. A long gray hand reached down for it.",
+   "style": "town",
+   "scene": "stiff_man"
+  },
+  {
+   "line": "I grabbed Grandpa's leg and yanked it in. The fingers caught only his slipper.",
+   "style": "town",
+   "scene": "stiff_man"
+  },
+  {
+   "line": "The Stiff Man stood there, holding one fuzzy slipper. His knees creaked. He tried to bend, and he couldn't.",
+   "style": "town",
+   "scene": "stiff_man"
+  },
+  {
+   "line": "He kept staring at the table. Then he turned and walked out the way he came, still holding the slipper. Step. Step.",
+   "style": "town",
+   "scene": "stiff_man"
+  },
+  {
+   "line": "Grandpa opened one eye. Who won?",
+   "style": "town",
+   "scene": "stiff_man"
   }
  ],
  "sound": {
   "bed": "none",
-  "music": -14
+  "music": -16
  }
 }
