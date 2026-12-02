@@ -146,9 +146,8 @@ export default {
     } else if (k === 6) {
       // 7. "Every bed in town is perfectly made, because nobody has ever slept in one. And the dogs sleep on top. He doesn't take dogs."
       place = [-300, 0, 0]; mode = 'day'
-      d.show(kid, -304.5, 0, 2.5, 25, 'smile')
-      d.talk(kid)
-      d.cam([-293, 5.2, 6.5], [-300, 3.6, -2.2], 48)
+      d.camFree([-293, 5.2, 6.5], [-300, 3.6, -2.2], 48)
+      d.allowEmpty()
     } else if (k === 7) {
       // 8. "I'm 12, and I'm already taller than my dad."
       place = [0, 0, 4]; mode = 'day'
@@ -160,7 +159,8 @@ export default {
       // 9. "Last summer, I grew so fast that my feet stuck out from under my bed, and if the Stiff Man sees one foot, he pulls you out by it."
       place = [-300, 0, 0]
       lieUnder(kid, -300, 0, -0.5, 0, 'shocked')
-      d.cam([-294, 1.8, 5.5], [-300, 1.0, 0.5], 45)
+      d.camFree([-294, 1.8, 4.5], [-300, 0.8, -0.5], 45)
+      d.allowEmpty()
     } else if (k === 9) {
       // 10. "So now I sleep under the dining table. It's the longest thing in our house."
       lieUnder(kid, 296, 0, -3.5, 90, 'content')
@@ -187,10 +187,10 @@ export default {
       d.cam([-293, 3.0, 5.5], [-300, 1.8, -1.5], 48)
     } else if (k === 13) {
       // 14. "Until last Friday, when Mom and Dad went to a wedding in the city, and I was in charge."
-      d.show(dad, 297.5, 0, 2.5, 15, 'happy')
-      d.show(mom, 302.5, 0, 2.5, -15, 'happy')
+      d.show(dad, 297.5, 0, -1.5, 15, 'happy')
+      d.show(mom, 302.5, 0, -1.5, -15, 'happy')
       mom.pose({ armR: [120, 10] })
-      d.shot('two', dad, { with: mom, side: 0 })
+      d.camFree([300, 3.2, 5.5], [300, 2.4, -1.5], 46)
     } else if (k === 14) {
       // 15. "Under the bed by 11, Dad said. Both of you."
       d.show(dad, 300, 0, 2.5, 0, 'angry')
@@ -272,7 +272,8 @@ export default {
       lieUnder(grandpa, 297.2, 0, -3.5, 90, 'asleep')
       d.show(stiff, 301.5, 0, -1.5, -65, 'creepy')
       stiff.pose({ torso: [12, 0, 0], armR: [55, 0] })
-      d.cam([299, 2.2, 4.5], [299.5, 1.2, -2.5], 45)
+      d.camFree([299, 2.0, 4.5], [299.5, 1.2, -2.5], 45)
+      d.allowEmpty()
     } else if (k === 27) {
       // 28. "I grabbed Grandpa's leg and yanked it in. The fingers caught only his slipper."
       lieUnder(grandpa, 295.5, 0, -3.5, 90, 'asleep')
@@ -297,10 +298,10 @@ export default {
       d.shot('wide', stiff, { side: 25 })
     } else {
       // 31. "Grandpa opened one eye. Who won?"
-      lieUnder(grandpa, 296, 0, -3.5, 90, 'wink')
-      lieUnder(kid, 296, 0, -1.5, 90, 'laugh')
+      d.show(grandpa, 296, 0, -3.5, 25, 'wink')
+      grandpa.touching = true
       d.talk(grandpa)
-      d.cam([299.5, 1.6, 2.5], [296, 1.0, -2.5], 42)
+      d.closeUp(grandpa, { side: 12, tight: 0.95 })
     }
 
     if (place[0] === 0 && place[2] >= 0) S.L.step(t)
