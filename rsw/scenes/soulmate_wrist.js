@@ -126,7 +126,7 @@ export default {
     } else if (k === 11) {
       // Beat 12: "Then a new transfer student walked through the door."
       place = [-300, 0, 0]
-      d.walk(alex, -305, 0, 5.5, 90, 'smile', 2.0)
+      d.walk(alex, -301.5, 0, 5.5, 90, 'smile', 1.4)
       d.show(hero, -296.5, 0, 3.5, -35, 'shocked')
       d.shot('low', alex, { side: 25 })
     } else if (k === 12) {
