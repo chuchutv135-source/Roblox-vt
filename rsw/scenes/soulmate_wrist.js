@@ -126,8 +126,8 @@ export default {
     } else if (k === 11) {
       // Beat 12: "Then a new transfer student walked through the door."
       place = [-300, 0, 0]
-      d.walkTo(alex, [-302, 5.5], [-300.5, 5.5], 'smile', 1.0)
-      d.show(hero, -296, 0, 3.5, -35, 'shocked')
+      d.show(alex, -303, 0, 3.5, 35, 'smile')
+      d.show(hero, -297.5, 0, 2.0, -35, 'shocked')
       d.shot('low', alex, { side: 25 })
     } else if (k === 12) {
       // Beat 13: "He rolled up his sleeve, and his wrist said: REBOOTING."
