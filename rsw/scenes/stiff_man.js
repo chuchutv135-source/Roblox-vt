@@ -187,10 +187,10 @@ export default {
       d.cam([-293, 3.0, 5.5], [-300, 1.8, -1.5], 48)
     } else if (k === 13) {
       // 14. "Until last Friday, when Mom and Dad went to a wedding in the city, and I was in charge."
-      d.show(dad, 297.5, 0, -1.5, 15, 'happy')
-      d.show(mom, 302.5, 0, -1.5, -15, 'happy')
+      d.show(dad, 297, 0, 2.5, 15, 'happy')
+      d.show(mom, 303, 0, 2.5, -15, 'happy')
       mom.pose({ armR: [120, 10] })
-      d.camFree([300, 3.2, 5.5], [300, 2.4, -1.5], 46)
+      d.shot('medium', mom, { side: -15 })
     } else if (k === 14) {
       // 15. "Under the bed by 11, Dad said. Both of you."
       d.show(dad, 300, 0, 2.5, 0, 'angry')
